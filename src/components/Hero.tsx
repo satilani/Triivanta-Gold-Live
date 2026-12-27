@@ -1,7 +1,6 @@
 import React from 'react';
 import { ArrowRight, FileText, ShieldCheck } from 'lucide-react';
-import { RERA_DETAILS, AREA_STATEMENT, TOWNSHIP_VISION } from '../data/rera';
-import heroAerialImg from '../assets/images/triivanta_hero_aerial_1793423807000.jpg';
+import { RERA_DETAILS, AREA_STATEMENT, TOWNSHIP_VISION, PROJECT_RENDERS } from '../data/rera';
 
 interface HeroProps {
   onOpenVipModal: () => void;
@@ -14,7 +13,7 @@ export const Hero: React.FC<HeroProps> = ({
   onOpenBrochureModal,
   onOpenCertificate,
 }) => {
-  const heroImageSrc = heroAerialImg;
+  const heroImageSrc = PROJECT_RENDERS.mainEntranceSunset;
 
   const highlights = [
     {
@@ -42,8 +41,8 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="absolute inset-0 z-0">
           <img
             src={heroImageSrc}
-            alt="Architectural aerial view of TRIIVANTA GOLD residential plotted township on Sultanpur Road, Lucknow"
-            className="w-full h-full object-cover object-center"
+            alt="Actual sunset render of TRIIVANTA GOLD 100-foot grand entrance with sculpted pillars, TRIIVANTA GOLD totem, paved arrival roundabout, guardhouse, and royal palm trees on Sultanpur Road, Lucknow"
+            className="w-full h-full object-cover object-[center_40%]"
             referrerPolicy="no-referrer"
             onError={(e) => {
               (e.target as HTMLElement).style.display = 'none';

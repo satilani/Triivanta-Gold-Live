@@ -53,6 +53,13 @@ export const RERA_DETAILS = {
   specificationsImagePath: `${BASE_URL}assets/aistudio/image_1299d13a.png`,
 } as const;
 
+export const PROJECT_RENDERS = {
+  mainEntranceSunset: `${BASE_URL}assets/aistudio/Main_Entrance_Sunset_View_94296c8c.png`,
+  mainRoadDay: `${BASE_URL}assets/aistudio/Main_Road_Day_View_ed9a6db7.png`,
+  kidsPlayZone: `${BASE_URL}assets/aistudio/Kids_Play_Zone_8bdb5d2b.png`,
+  seniorCitizenSitouts: `${BASE_URL}assets/aistudio/Senioe_Citizen_Sit-outs_76cfca36.png`,
+} as const;
+
 export const TOWNSHIP_VISION = {
   grandVisionAcres: 45,
   phaseOneAcresLabel: 'Phase 1 · ~5 Acres',

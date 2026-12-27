@@ -2,78 +2,115 @@ import React, { useState } from 'react';
 import { Compass, MapPin, ArrowUpRight } from 'lucide-react';
 import { RERA_DETAILS } from '../data/rera';
 
+type LandmarkCategory = 'all' | 'transit' | 'business' | 'lifestyle' | 'healthcare';
+
 interface Landmark {
-  category: 'transit' | 'business' | 'education' | 'healthcare';
+  category: Exclude<LandmarkCategory, 'all'>;
   name: string;
   time: string;
   detail: string;
+  column: 'left' | 'right';
 }
 
-export const ConnectivitySection: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<
-    'all' | 'transit' | 'business' | 'education' | 'healthcare'
-  >('all');
+const LANDMARKS: Landmark[] = [
+  // Left Column (as per verified Nearby Landmarks board)
+  {
+    category: 'transit',
+    name: 'NH-731 Sultanpur Rd. (3 km)',
+    time: '05 MINS',
+    detail: '100 Ft. Grand Entrance directly on proposed 24-meter Road',
+    column: 'left',
+  },
+  {
+    category: 'lifestyle',
+    name: 'Gosainganj Market',
+    time: '05 MINS',
+    detail: 'Everyday essentials, banking, and local town market',
+    column: 'left',
+  },
+  {
+    category: 'transit',
+    name: 'Purvanchal Expwy.',
+    time: '10 MINS',
+    detail: 'High-speed regional expressway access across eastern U.P.',
+    column: 'left',
+  },
+  {
+    category: 'transit',
+    name: 'Kisan Path (ORR)',
+    time: '15 MINS',
+    detail: 'Signal-free Outer Ring Road encircling Lucknow',
+    column: 'left',
+  },
+  {
+    category: 'business',
+    name: 'HCL IT City',
+    time: '18 MINS',
+    detail: 'Premier IT campus and CG City employment corridor',
+    column: 'left',
+  },
+  {
+    category: 'transit',
+    name: 'Shaheed Path Jn.',
+    time: '22 MINS',
+    detail: 'Direct link onto Amar Shaheed Path arterial corridor',
+    column: 'left',
+  },
 
-  const landmarks: Landmark[] = [
-    {
-      category: 'transit',
-      name: 'Sultanpur Road Growth Corridor',
-      time: '0 Min',
-      detail: '100 Ft. Grand Entrance directly on proposed 24-meter Road',
-    },
-    {
-      category: 'education',
-      name: 'City Montessori School (CMS)',
-      time: '10 Mins',
-      detail: 'Leading K-12 campus situated along the Sultanpur Road educational belt',
-    },
-    {
-      category: 'business',
-      name: 'Ekana International Stadium & Phoenix Palassio',
-      time: '15 Mins',
-      detail: 'Premier sports arena, luxury retail mall, hospitality, and Gomti Nagar Extension hub',
-    },
-    {
-      category: 'education',
-      name: 'IIIT Lucknow Campus',
-      time: '15 Mins',
-      detail: 'National technical institute and CG City / HCL IT City institutional corridor',
-    },
-    {
-      category: 'healthcare',
-      name: 'Lulu Mall & Medanta Hospital Lucknow',
-      time: '18 Mins',
-      detail: 'Flagship shopping destination and 24/7 super-speciality tertiary healthcare on Shaheed Path',
-    },
-    {
-      category: 'healthcare',
-      name: 'Sanjay Gandhi Postgraduate Institute (SGPGI)',
-      time: '20 Mins',
-      detail: 'Premier multi-speciality medical institute accessible via Sultanpur Road & Shaheed Path',
-    },
-    {
-      category: 'transit',
-      name: 'Chaudhary Charan Singh International Airport',
-      time: '30 Mins',
-      detail: 'Signal-free express connectivity via Amar Shaheed Path to Lucknow International Airport',
-    },
-    {
-      category: 'transit',
-      name: 'Charbagh Railway Station',
-      time: '35 Mins',
-      detail: 'Direct arterial link to Lucknow’s central rail junction and metro network',
-    },
-  ];
+  // Right Column (as per verified Nearby Landmarks board)
+  {
+    category: 'lifestyle',
+    name: 'Phoenix Palassio & Ekana',
+    time: '20 MINS',
+    detail: 'Luxury mall, hospitality, and Ekana International Stadium',
+    column: 'right',
+  },
+  {
+    category: 'healthcare',
+    name: 'Medanta & Lulu Mall',
+    time: '20 MINS',
+    detail: 'Super-speciality tertiary hospital and flagship retail destination',
+    column: 'right',
+  },
+  {
+    category: 'business',
+    name: 'Hazratganj',
+    time: '30 MINS',
+    detail: 'Lucknow’s historic central business and cultural district',
+    column: 'right',
+  },
+  {
+    category: 'transit',
+    name: "CCS Int'l Airport",
+    time: '30 MINS',
+    detail: 'Chaudhary Charan Singh International Airport via Shaheed Path',
+    column: 'right',
+  },
+  {
+    category: 'transit',
+    name: 'Charbagh Rly. Stn.',
+    time: '40 MINS',
+    detail: 'Lucknow’s central railway junction and metro interchange',
+    column: 'right',
+  },
+];
+
+export const ConnectivitySection: React.FC = () => {
+  const [activeTab, setActiveTab] = useState<LandmarkCategory>('all');
 
   const filtered =
-    activeTab === 'all' ? landmarks : landmarks.filter((item) => item.category === activeTab);
+    activeTab === 'all' ? LANDMARKS : LANDMARKS.filter((item) => item.category === activeTab);
+
+  const isAllView = activeTab === 'all';
+  const leftColumnItems = LANDMARKS.filter((item) => item.column === 'left');
+  const rightColumnItems = LANDMARKS.filter((item) => item.column === 'right');
 
   return (
     <section id="connectivity" className="py-24 bg-[#F5F4EF] border-b border-[#E6E3DB]">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Location Narrative, Address & Filter Controls (5 cols) */}
-          <div className="lg:col-span-5 space-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
+          {/* Left Column: Location Narrative, Address & Filter Controls (4 cols) */}
+          <div className="lg:col-span-4 space-y-7">
             <div>
               <p className="text-xs uppercase tracking-[0.22em] font-semibold text-[#7A5612] mb-3">
                 Location Advantage · {RERA_DETAILS.shortLocation}
@@ -84,7 +121,7 @@ export const ConnectivitySection: React.FC = () => {
               <p className="mt-5 text-sm sm:text-base text-[#2D3933] leading-relaxed">
                 Quietly insulated inside a gated enclave at Vill. - Nizampur, Gosainganj, yet
                 directly connected to the Sultanpur Road Growth Corridor and the proposed 24-meter
-                Road—placing schools, IT campuses, hospitals, and retail within minutes.
+                Road—placing markets, IT campuses, hospitals, and retail within minutes.
               </p>
             </div>
 
@@ -126,15 +163,15 @@ export const ConnectivitySection: React.FC = () => {
               <div className="flex flex-wrap gap-1.5">
                 {[
                   { id: 'all', label: 'All Landmarks' },
-                  { id: 'transit', label: 'Transit' },
-                  { id: 'business', label: 'IT & Retail' },
-                  { id: 'education', label: 'Education' },
+                  { id: 'transit', label: 'Transit & Roads' },
+                  { id: 'business', label: 'IT & City' },
+                  { id: 'lifestyle', label: 'Retail & Lifestyle' },
                   { id: 'healthcare', label: 'Healthcare' },
                 ].map((tab) => (
                   <button
                     type="button"
                     key={tab.id}
-                    onClick={() => setActiveTab(tab.id as any)}
+                    onClick={() => setActiveTab(tab.id as LandmarkCategory)}
                     className={`px-3.5 py-2 text-xs font-semibold rounded-sm transition-colors whitespace-nowrap cursor-pointer ${
                       activeTab === tab.id
                         ? 'bg-[#15271F] text-white'
@@ -148,34 +185,95 @@ export const ConnectivitySection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Clean Chronological Drive-Time Ledger (7 cols) */}
-          <div className="lg:col-span-7 bg-white border border-[#E2DFD7] rounded-sm p-6 sm:p-8">
-            <div className="flex items-center justify-between pb-4 border-b border-[#E6E3DB] text-[11px] uppercase tracking-[0.16em] text-[#2D3933] font-semibold">
-              <span>Landmark along Sultanpur Road Corridor</span>
-              <span>Est. Travel Time</span>
+          {/* Right Column: Verified Two-Column Nearby Landmarks Showcase (8 cols) */}
+          <div className="lg:col-span-8 bg-[#FAF8F2] border border-[#E2DFD7] rounded-sm p-6 sm:p-10 lg:p-12">
+            <div className="text-center mb-8 sm:mb-10">
+              <h3 className="font-display font-medium text-2xl sm:text-4xl text-[#15271F] tracking-[0.22em] uppercase">
+                Nearby Landmarks
+              </h3>
+              <p className="mt-2 text-[11px] uppercase tracking-[0.18em] text-[#2D3933]">
+                Approximate Drive Times from TRIIVANTA GOLD
+              </p>
             </div>
 
-            <div className="divide-y divide-[#ECEAE2]">
-              {filtered.map((item) => (
+            {isAllView ? (
+              /* Balanced Architectural 2-Column Symmetry with Center Gold Hairline */
+              <div className="grid grid-cols-1 md:grid-cols-[1fr_1px_1fr] gap-y-4 md:gap-x-8 items-start">
+                {/* Left Column: Right-aligned on desktop */}
+                <div className="space-y-4 sm:space-y-5">
+                  {leftColumnItems.map((item) => (
+                    <div
+                      key={item.name}
+                      className="flex items-baseline justify-between md:justify-end gap-4 pb-3 border-b border-[#E6E3DB]/80 md:border-b-0 md:pb-0"
+                    >
+                      <div className="md:text-right min-w-0">
+                        <span className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.06em] text-[#0E1713] block leading-snug">
+                          {item.name}
+                        </span>
+                        <span className="sr-only">{item.detail}</span>
+                      </div>
+                      <span className="font-mono text-xs sm:text-sm font-bold text-[#7A5612] tabular-nums whitespace-nowrap shrink-0">
+                        {item.time}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Vertical Divider on Desktop */}
                 <div
-                  key={item.name}
-                  className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                >
-                  <div className="min-w-0">
-                    <h3 className="font-display text-xl font-semibold text-[#15271F]">
-                      {item.name}
-                    </h3>
-                    <p className="mt-1 text-xs sm:text-sm text-[#2D3933] leading-relaxed">
-                      {item.detail}
-                    </p>
-                  </div>
-                  <div className="sm:text-right shrink-0">
-                    <span className="font-display text-2xl font-semibold text-[#15271F] tabular-nums whitespace-nowrap">
+                  aria-hidden="true"
+                  className="hidden md:block w-px h-full min-h-[220px] bg-[#B69A58]/75"
+                />
+
+                {/* Right Column: Left-aligned time first on desktop */}
+                <div className="space-y-4 sm:space-y-5">
+                  {rightColumnItems.map((item) => (
+                    <div
+                      key={item.name}
+                      className="flex flex-row-reverse md:flex-row items-baseline justify-between md:justify-start gap-4 pb-3 border-b border-[#E6E3DB]/80 md:border-b-0 md:pb-0"
+                    >
+                      <span className="font-mono text-xs sm:text-sm font-bold text-[#7A5612] tabular-nums whitespace-nowrap shrink-0">
+                        {item.time}
+                      </span>
+                      <div className="min-w-0">
+                        <span className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.06em] text-[#0E1713] block leading-snug">
+                          {item.name}
+                        </span>
+                        <span className="sr-only">{item.detail}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              /* Filtered Detail List View */
+              <div className="divide-y divide-[#E6E3DB]">
+                {filtered.map((item) => (
+                  <div
+                    key={item.name}
+                    className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  >
+                    <div className="min-w-0">
+                      <h4 className="font-display text-xl font-semibold text-[#15271F]">
+                        {item.name}
+                      </h4>
+                      <p className="mt-0.5 text-xs sm:text-sm text-[#2D3933] leading-relaxed">
+                        {item.detail}
+                      </p>
+                    </div>
+                    <span className="font-mono text-sm font-bold text-[#7A5612] tabular-nums whitespace-nowrap shrink-0">
                       {item.time}
                     </span>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
+            )}
+
+            <div className="mt-9 pt-5 border-t border-[#E6E3DB] flex flex-wrap items-center justify-between gap-3 text-[11px] text-[#2D3933]">
+              <span>100 Ft. Grand Entrance directly on proposed 24-meter Road</span>
+              <span className="font-mono uppercase tracking-[0.12em] text-[#7A5612] font-semibold">
+                Sultanpur Rd · Gosainganj
+              </span>
             </div>
           </div>
         </div>

@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { FileText } from 'lucide-react';
-import { AREA_STATEMENT } from '../data/rera';
-import grandBoulevardImg from '../assets/images/triivanta_grand_boulevard_1793423808958.jpg';
-import clubhouseExteriorImg from '../assets/images/triivanta_clubhouse_exterior_1793423808189.jpg';
+import { AREA_STATEMENT, PROJECT_RENDERS } from '../data/rera';
 import heroAerialImg from '../assets/images/triivanta_hero_aerial_1793423807000.jpg';
 
 interface MasterPlanExplorerProps {
@@ -17,25 +15,28 @@ export const MasterPlanExplorer: React.FC<MasterPlanExplorerProps> = ({ onOpenSp
       id: 'layout' as const,
       index: '01',
       title: 'Layout & Road Spine',
-      image: grandBoulevardImg,
-      alt: '18-meter main avenue and 9-meter internal paved roads inside TRIIVANTA GOLD',
+      image: PROJECT_RENDERS.mainRoadDay,
+      badge: 'Actual Project Render',
+      alt: 'Actual day render of TRIIVANTA GOLD divided 18-meter main avenue lined with royal palms, central floral median, LED street lamps, and demarcated plots',
       summary:
-        'Structured placement of all 38 residential plots (Plots 01–36, A-1 & A-2) along an 18m main entrance spine directly off Sultanpur Road, 9m internal sector roads, and a 934.86 Sq.Mt. amenities pocket (CP).',
+        'Structured placement of all 38 residential plots (Plots 01–36, A-1 & A-2) along a divided, palm-lined 18m main entrance spine directly off Sultanpur Road, 9m internal sector roads, and a 934.86 Sq.Mt. amenities pocket (CP).',
     },
     {
       id: 'greens' as const,
       index: '02',
       title: 'Parks & Open Greens',
-      image: clubhouseExteriorImg,
-      alt: 'Landscaped central park and open greens at TRIIVANTA GOLD',
+      image: PROJECT_RENDERS.kidsPlayZone,
+      badge: 'Actual Project Render',
+      alt: 'Actual render of TRIIVANTA GOLD fenced Kids Play Zone and landscaped central park lawn',
       summary:
-        '15.00% of the net layout (2,807.59 Sq.Mt.) dedicated to two landscaped parks—a 2,716.19 Sq.Mt. central park and a 91.40 Sq.Mt. pocket park—framed by 1–4m evergreen avenue trees and seating walkways.',
+        '15.00% of the net layout (2,807.59 Sq.Mt.) dedicated to two landscaped parks—a 2,716.19 Sq.Mt. central park with kids play zone and senior citizen sit-outs plus a 91.40 Sq.Mt. pocket park—framed by evergreen avenue trees.',
     },
     {
       id: 'utilities' as const,
       index: '03',
       title: 'Underground Utilities',
       image: heroAerialImg,
+      badge: 'Artistic Impression',
       alt: 'Aerial master infrastructure layout of TRIIVANTA GOLD',
       summary:
         '15 KL Underground Tank (U.G.T.) with 100 mm water mains, 250 mm & 450 mm RCC Hume Pipe sewerage into a 25 KLD STP, 150 mm DWC storm drains, 2 × 400 KVA transformers, and 3.00m dia rainwater harvesting pits.',
@@ -110,7 +111,9 @@ export const MasterPlanExplorer: React.FC<MasterPlanExplorerProps> = ({ onOpenSp
                 <span className="font-medium tracking-wide">
                   {currentLayer.index}. {currentLayer.title}
                 </span>
-                <span className="text-white/95">Artistic Impression</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F2D99B]">
+                  {currentLayer.badge}
+                </span>
               </div>
             </div>
 
