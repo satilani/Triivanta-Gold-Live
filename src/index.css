@@ -2,30 +2,131 @@
 
 @layer base {
   :root {
-    --font-display: 'Cormorant Garamond', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --serif: 'Cormorant Garamond', Garamond, Georgia, serif;
+    --sans: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+
+    --font-display: var(--serif);
+    --font-editorial: var(--serif);
+    --font-sans: var(--sans);
+    --font-mono: var(--sans);
+
+    --tg-obsidian: #160d09;
+    --tg-espresso: #1f130d;
+    --tg-espresso-soft: #2b1b13;
+    --tg-cream: #faf6ee;
+    --tg-linen: #f2eae0;
+    --tg-parchment: #e8decb;
+    --tg-gold-foil: #e6c67e;
+    --tg-gold-rule: #c59f50;
+    --tg-gold-ink: #7a5612;
+    --tg-ink: #1a120e;
+    --tg-ink-muted: #3b2d25;
   }
 
+  html,
   body {
-    font-family: var(--font-sans);
-    background-color: #ffffff;
-    color: #0E1713;
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.68;
+    background-color: var(--tg-cream);
+    color: var(--tg-ink);
   }
 
   h1,
   h2,
-  h3,
   .font-display {
-    font-family: var(--font-display);
+    font-family: var(--serif);
+  }
+
+  .font-editorial {
+    font-family: var(--serif);
   }
 
   .font-mono {
-    font-family: var(--font-mono);
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
   }
+}
+
+/* Signature brushed dark espresso backdrop inspired by the official brochure */
+.tg-surface-espresso {
+  background-color: #190f0b;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(197, 159, 80, 0.11), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(122, 86, 18, 0.1), transparent 70%),
+    repeating-linear-gradient(
+      128deg,
+      rgba(255, 232, 185, 0.018) 0px,
+      rgba(255, 232, 185, 0.018) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+}
+
+/* Signature warm parchment silk backdrop inspired by the official brochure */
+.tg-surface-cream {
+  background-color: #faf6ee;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 252, 245, 0.9), transparent 70%),
+    radial-gradient(ellipse 75% 45% at 85% 95%, rgba(214, 190, 140, 0.16), transparent 70%),
+    repeating-linear-gradient(
+      128deg,
+      rgba(166, 128, 52, 0.025) 0px,
+      rgba(166, 128, 52, 0.025) 1px,
+      transparent 1px,
+      transparent 11px
+    );
+}
+
+.tg-surface-linen {
+  background-color: #f3ebde;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 15% 10%, rgba(255, 250, 238, 0.7), transparent 65%),
+    radial-gradient(ellipse 75% 50% at 90% 90%, rgba(197, 159, 80, 0.12), transparent 70%);
+}
+
+.tg-gold-text {
+  background: linear-gradient(135deg, #f3dca2 0%, #d4ae5c 50%, #e9cd88 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .editorial-rule {
   height: 1px;
-  background-color: #e2dfd7;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(197, 159, 80, 0.65) 18%,
+    rgba(197, 159, 80, 0.65) 82%,
+    transparent 100%
+  );
+}
+
+@keyframes tg-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tg-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tg-marquee-scroll 34s linear infinite;
+}
+
+.tg-marquee-wrap:hover .tg-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
 }

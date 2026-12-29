@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProjectPhilosophy } from './components/ProjectPhilosophy';
@@ -11,16 +11,42 @@ import { ReraComplianceSection } from './components/ReraComplianceSection';
 import { InvestorFaqSection } from './components/InvestorFaqSection';
 import { VipRegistration } from './components/VipRegistration';
 import { MobileStickyCtaBar } from './components/MobileStickyCtaBar';
-import { BrochureModal } from './components/BrochureModal';
-import { ReraCertificateModal } from './components/ReraCertificateModal';
-import { SpecsSheetModal } from './components/SpecsSheetModal';
+import { BrochureModal, BrochureLead } from './components/BrochureModal';
+import { DisclaimerModal } from './components/DisclaimerModal';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
+import { QuickContactFab } from './components/QuickContactFab';
 import { Footer } from './components/Footer';
+
+const BROCHURE_LEAD_STORAGE_KEY = 'tg_brochure_lead_v1';
 
 export default function App() {
   const [isBrochureOpen, setIsBrochureOpen] = useState(false);
-  const [isCertificateOpen, setIsCertificateOpen] = useState(false);
-  const [isSpecsOpen, setIsSpecsOpen] = useState(false);
+  const [isDisclaimerOpen, setIsDisclaimerOpen] = useState(false);
   const [selectedPlot, setSelectedPlot] = useState<string>('');
+  const [unlockedLead, setUnlockedLead] = useState<BrochureLead | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(BROCHURE_LEAD_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as BrochureLead;
+        if (parsed && parsed.fullName && parsed.phone) {
+          setUnlockedLead(parsed);
+        }
+      }
+    } catch {
+      // Ignore storage access errors in restricted sandboxes
+    }
+  }, []);
+
+  const handleUnlockBrochure = (lead: BrochureLead) => {
+    setUnlockedLead(lead);
+    try {
+      window.localStorage.setItem(BROCHURE_LEAD_STORAGE_KEY, JSON.stringify(lead));
+    } catch {
+      // Ignore storage quota/access errors
+    }
+  };
 
   const scrollToVipRegistration = () => {
     const el = document.getElementById('vip-register');
@@ -35,32 +61,28 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#0E1713] flex flex-col font-sans selection:bg-[#15271F]/15 selection:text-[#15271F]">
+    <div className="min-h-screen bg-[#FAF6EE] text-[#1A120E] flex flex-col font-sans selection:bg-[#C59F50]/25 selection:text-[#1A120E]">
+      {/* Subtle Top Gold Scroll Progress Bar */}
+      <ScrollProgressBar />
+
       {/* Minimal 3-Zone Editorial Top Bar */}
-      <Navbar
-        onOpenVipModal={scrollToVipRegistration}
-        onOpenCertificate={() => setIsCertificateOpen(true)}
-      />
+      <Navbar onOpenVipModal={scrollToVipRegistration} />
 
       <main className="flex-1">
         {/* Full-Bleed Architectural Hero + Key Facts Ribbon */}
         <Hero
           onOpenVipModal={scrollToVipRegistration}
           onOpenBrochureModal={() => setIsBrochureOpen(true)}
-          onOpenCertificate={() => setIsCertificateOpen(true)}
         />
 
         {/* Editorial Philosophy & Low-Density Living Narrative */}
-        <ProjectPhilosophy
-          onOpenVipModal={scrollToVipRegistration}
-          onOpenCertificate={() => setIsCertificateOpen(true)}
-        />
+        <ProjectPhilosophy onOpenVipModal={scrollToVipRegistration} />
 
         {/* Signature USP: 100-Foot Grand Entrance with Gothic Pillars & Palm Avenue */}
         <GrandEntranceSpotlight onOpenVipModal={scrollToVipRegistration} />
 
         {/* Master Planning Perspectives & Land Allocation Statement */}
-        <MasterPlanExplorer onOpenSpecsSheet={() => setIsSpecsOpen(true)} />
+        <MasterPlanExplorer />
 
         {/* Expandable (Always-Crawlable) Schedule of All 38 Exclusive Plots */}
         <LivingCollections onSelectOption={handleSelectPlot} />
@@ -72,7 +94,7 @@ export default function App() {
         <ConnectivitySection />
 
         {/* Deep Botanical Statutory Transparency Band (U.P. RERA Form C) */}
-        <ReraComplianceSection onOpenCertificate={() => setIsCertificateOpen(true)} />
+        <ReraComplianceSection onOpenBrochureModal={() => setIsBrochureOpen(true)} />
 
         {/* AEO-Optimized Investor & Buyer Due-Diligence FAQ */}
         <InvestorFaqSection
@@ -84,15 +106,19 @@ export default function App() {
         <VipRegistration
           preselectedPlot={selectedPlot}
           onOpenBrochureModal={() => setIsBrochureOpen(true)}
+          onLeadCaptured={handleUnlockBrochure}
         />
       </main>
 
       {/* Quiet Architectural Footer */}
       <Footer
         onOpenVipModal={scrollToVipRegistration}
-        onOpenSpecsSheet={() => setIsSpecsOpen(true)}
-        onOpenCertificate={() => setIsCertificateOpen(true)}
+        onOpenDisclaimer={() => setIsDisclaimerOpen(true)}
+        onOpenBrochureModal={() => setIsBrochureOpen(true)}
       />
+
+      {/* Desktop Floating WhatsApp & Direct Call Quick-Contact Widget */}
+      <QuickContactFab />
 
       {/* Sticky Mobile Conversion Bottom Bar */}
       <MobileStickyCtaBar
@@ -100,23 +126,18 @@ export default function App() {
         onOpenBrochureModal={() => setIsBrochureOpen(true)}
       />
 
-      {/* Project Dossier & RERA-Approved Layout / Price Sheet Modal */}
+      {/* Lead-Gated Official 20-Page Brochure & Project Dossier Modal */}
       <BrochureModal
         isOpen={isBrochureOpen}
         onClose={() => setIsBrochureOpen(false)}
         onOpenVipModal={scrollToVipRegistration}
-        onOpenCertificate={() => setIsCertificateOpen(true)}
-        onOpenSpecsSheet={() => setIsSpecsOpen(true)}
+        isBrochureUnlocked={Boolean(unlockedLead)}
+        unlockedLead={unlockedLead}
+        onUnlockBrochure={handleUnlockBrochure}
       />
 
-      {/* Official U.P. RERA Form C PDF Viewer */}
-      <ReraCertificateModal
-        isOpen={isCertificateOpen}
-        onClose={() => setIsCertificateOpen(false)}
-      />
-
-      {/* Official Project Specification Sheet Modal */}
-      <SpecsSheetModal isOpen={isSpecsOpen} onClose={() => setIsSpecsOpen(false)} />
+      {/* Privacy Policy & Statutory Disclaimer Modal */}
+      <DisclaimerModal isOpen={isDisclaimerOpen} onClose={() => setIsDisclaimerOpen(false)} />
     </div>
   );
 }

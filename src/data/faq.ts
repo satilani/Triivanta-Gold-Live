@@ -46,6 +46,6 @@ export const INVESTOR_FAQS: InvestorFaqItem[] = [
     category: 'Buyer Process',
     question: 'How can buyers inspect the RERA-approved layout and book a guided site visit?',
     answer:
-      'Prospective homeowners and investors can review the U.P. RERA Form C certificate and sanctioned specification sheet directly on this portal and book a private guided walkthrough at Vill. - Nizampur, Gosainganj. Schedule your visit online in under 30 seconds or call +91 93696 13002 to inspect available plots on ground and receive direct promoter allotment terms without third-party brokerage.',
+      'Prospective homeowners and investors can verify U.P. RERA registration details directly on www.up-rera.in, unlock the brochure on this portal, and book a private guided walkthrough at Vill. - Nizampur, Gosainganj. Schedule your visit online in under 30 seconds or call +91 93696 13002 to inspect available plots on ground and receive direct promoter allotment terms without third-party brokerage.',
   },
 ];

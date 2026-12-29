@@ -33,23 +33,38 @@ export const RERA_DETAILS = {
   fullProjectAddress:
     'Vill. - Nizampur, Gosainganj, Tehsil Mohanlalganj, Lucknow, Uttar Pradesh',
   registrationDate: '17-11-2026',
+  launchDate: '17/11/2026',
   proposedCompletionDate: '26-08-2029',
   validityPeriod: '2 Years 9 Months 21 Days (17-11-2026 to 26-08-2029)',
+  collectionAccount: {
+    accountName: 'KSGSK INF PROJPLCOLL AC TRIIVANTA GOLD',
+    accountNumber: '50200125631882',
+    ifscCode: 'HDFC0000296',
+    bankAndBranch: 'HDFC BANK LTD, FAIZABAD ROAD INDIRA NAGAR LUCKNOW',
+    branchAddress: 'A-34, Indira Nagar, Lucknow, UP 226016',
+  },
   promoterName: 'KSGSK INFRA PROJECTS PRIVATE LIMITED',
   promoterOffice: 'Indira Nagar, Lucknow-226016',
+  cin: 'U41001UP2025PTC215689',
   authorityName: 'Uttar Pradesh Real Estate Regulatory Authority (U.P. RERA)',
   authorityShort: 'U.P. RERA',
   authorityUrl: 'https://www.up-rera.in',
   authorityDisplayUrl: 'www.up-rera.in',
   helplineDisplay: '+91 93696 13002',
   helplineHref: 'tel:+919369613002',
+  whatsappNumber: '919369613002',
+  whatsappBaseUrl: 'https://wa.me/919369613002',
   email: 'info@triivantagold.com',
   websiteDisplay: 'www.triivantagold.com',
   websiteUrl: 'https://www.triivantagold.com',
   qrImagePath: `${BASE_URL}assets/rera-qr.png`,
   certificatePdfPath: `${BASE_URL}assets/aistudio/Triivanta_Gold_RERA_Certificate_390a9448.pdf`,
+  brochurePdfPath: `${BASE_URL}assets/aistudio/TRIIVANTA_GOLD___Official_20-Page_Brochure-1_compressed__1__d4a653bf.pdf`,
+  logoPath: `${BASE_URL}assets/aistudio/Triivanta_Gold_Logo_94552d55.png`,
   coordinates: '26°47\'31.6"N, 81°07\'57.3"E',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=26.792111,81.132583',
+  mapsEmbedUrl: 'https://maps.google.com/maps?q=26.792111,81.132583&z=14&output=embed',
+  routeMapImagePath: `${BASE_URL}assets/aistudio/image_d13ac666.png`,
   specificationsImagePath: `${BASE_URL}assets/aistudio/image_1299d13a.png`,
 } as const;
 
@@ -58,6 +73,7 @@ export const PROJECT_RENDERS = {
   mainRoadDay: `${BASE_URL}assets/aistudio/Main_Road_Day_View_ed9a6db7.png`,
   kidsPlayZone: `${BASE_URL}assets/aistudio/Kids_Play_Zone_8bdb5d2b.png`,
   seniorCitizenSitouts: `${BASE_URL}assets/aistudio/Senioe_Citizen_Sit-outs_76cfca36.png`,
+  utilityCorridorSchematic: `${BASE_URL}assets/aistudio/image_1ecc4a5e.png`,
 } as const;
 
 export const TOWNSHIP_VISION = {

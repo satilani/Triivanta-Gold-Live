@@ -1,13 +1,7 @@
 import React, { useState } from 'react';
-import { FileText } from 'lucide-react';
 import { AREA_STATEMENT, PROJECT_RENDERS } from '../data/rera';
-import heroAerialImg from '../assets/images/triivanta_hero_aerial_1793423807000.jpg';
 
-interface MasterPlanExplorerProps {
-  onOpenSpecsSheet: () => void;
-}
-
-export const MasterPlanExplorer: React.FC<MasterPlanExplorerProps> = ({ onOpenSpecsSheet }) => {
+export const MasterPlanExplorer: React.FC = () => {
   const [activeLayer, setActiveLayer] = useState<'layout' | 'greens' | 'utilities'>('layout');
 
   const planLayers = [
@@ -35,9 +29,9 @@ export const MasterPlanExplorer: React.FC<MasterPlanExplorerProps> = ({ onOpenSp
       id: 'utilities' as const,
       index: '03',
       title: 'Underground Utilities',
-      image: heroAerialImg,
-      badge: 'Artistic Impression',
-      alt: 'Aerial master infrastructure layout of TRIIVANTA GOLD',
+      image: PROJECT_RENDERS.utilityCorridorSchematic,
+      badge: 'Engineering Schematic',
+      alt: 'Architectural cross-section schematic of TRIIVANTA GOLD 18.0m wide dual carriageway boulevard and underground utility corridor showing water supply pipe, concealed power cabling ducts, underground Hume pipe sewer, stormwater drain, utility trench, and green service verges',
       summary:
         '15 KL Underground Tank (U.G.T.) with 100 mm water mains, 250 mm & 450 mm RCC Hume Pipe sewerage into a 25 KLD STP, 150 mm DWC storm drains, 2 × 400 KVA transformers, and 3.00m dia rainwater harvesting pits.',
     },
@@ -49,47 +43,58 @@ export const MasterPlanExplorer: React.FC<MasterPlanExplorerProps> = ({ onOpenSp
       area: `${AREA_STATEMENT.plottedAreaSqm.toLocaleString()} Sq.Mt.`,
       percent: AREA_STATEMENT.plottedPercent,
       width: '47.25%',
-      barClass: 'bg-[#15271F]',
+      barClass: 'bg-[#190F0B]',
     },
     {
       label: 'Road Network (18m Main & 9m Internal)',
       area: `${AREA_STATEMENT.roadAreaSqm.toLocaleString()} Sq.Mt.`,
       percent: AREA_STATEMENT.roadPercent,
       width: '32.75%',
-      barClass: 'bg-[#9A7428]',
+      barClass: 'bg-[#A67F32]',
     },
     {
       label: 'Landscaped Parks (2,716.19 + 91.40 Sq.Mt.)',
       area: `${AREA_STATEMENT.greenAreaSqm.toLocaleString()} Sq.Mt.`,
       percent: AREA_STATEMENT.greenPercent,
       width: '15.00%',
-      barClass: 'bg-[#3C6E52]',
+      barClass: 'bg-[#5C4426]',
     },
     {
       label: 'Amenities / Commercial Pocket (CP)',
       area: `${AREA_STATEMENT.amenitiesAreaSqm.toLocaleString()} Sq.Mt.`,
       percent: AREA_STATEMENT.amenitiesPercent,
       width: '4.99%',
-      barClass: 'bg-[#7A847E]',
+      barClass: 'bg-[#9E8B74]',
     },
   ];
 
   const currentLayer = planLayers.find((l) => l.id === activeLayer) || planLayers[0];
 
   return (
-    <section id="masterplan" className="py-24 bg-[#F5F4EF] border-b border-[#E6E3DB]">
+    <section
+      id="masterplan"
+      className="relative py-24 tg-surface-cream border-b border-[#C59F50]/35 overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-6">
+        {/* Folio Line */}
+        <div className="flex items-center justify-between text-[10.5px] uppercase tracking-[0.26em] text-[#7A5612] font-medium pb-5 mb-12 border-b border-[#C59F50]/30">
+          <span>03 — Master Plan</span>
+          <span className="font-mono text-[#3B2D25] font-normal tracking-[0.16em]">
+            {AREA_STATEMENT.totalLandHectares} Ha · 4.87 Acres
+          </span>
+        </div>
+
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
-          <div className="max-w-2xl">
-            <p className="text-xs uppercase tracking-[0.22em] font-semibold text-[#7A5612] mb-3">
-              Master Planning & Proportions
+          <div className="max-w-2xl border-l border-[#C59F50] pl-5 sm:pl-6">
+            <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.26em] font-medium text-[#7A5612] mb-2.5">
+              Master Planning &amp; Proportions
             </p>
-            <h2 className="font-display font-medium text-3xl sm:text-5xl text-[#15271F] leading-[1.1] tracking-tight text-balance">
-              Balanced Land Use Built for Openness.
+            <h2 className="font-display font-medium text-[28px] sm:text-[34px] lg:text-[38px] text-[#1A120E] leading-[1.16] tracking-[0.05em] uppercase text-balance">
+              Balanced Land Use Built for Openness
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#2D3933] max-w-md leading-relaxed">
+          <p className="text-[13.5px] sm:text-[14px] text-[#3B2D25] max-w-md leading-[1.82]">
             Across 19,689 Sq.Mt. (4.87 Acres) directly off Sultanpur Road, over half the net
             enclave is reserved for wide roads, parks, and shared civic amenities.
           </p>
@@ -98,20 +103,32 @@ export const MasterPlanExplorer: React.FC<MasterPlanExplorerProps> = ({ onOpenSp
         {/* 2-Column Editorial Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left: Interactive Perspective Gallery (7 cols) */}
-          <div className="lg:col-span-7 flex flex-col bg-white border border-[#E2DFD7] rounded-sm overflow-hidden">
-            <div className="relative flex-1 min-h-[320px] sm:min-h-[400px] bg-[#15271F] overflow-hidden">
+          <div className="lg:col-span-7 flex flex-col bg-[#FFFDF8] border border-[#C59F50]/35 overflow-hidden">
+            <div className="relative flex-1 min-h-[320px] sm:min-h-[410px] bg-[#160D09] overflow-hidden flex items-center justify-center">
               <img
                 src={currentLayer.image}
                 alt={currentLayer.alt}
-                className="w-full h-full object-cover object-center transition-opacity duration-300"
+                className={`w-full h-full transition-opacity duration-300 ${
+                  activeLayer === 'utilities'
+                    ? 'object-contain object-center p-2 sm:p-4 pb-12 sm:pb-14'
+                    : 'object-cover object-center'
+                }`}
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0D1A14]/70 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-xs text-white/95">
-                <span className="font-medium tracking-wide">
+              {activeLayer !== 'utilities' && (
+                <div className="absolute inset-0 bg-gradient-to-t from-[#140B08]/80 via-transparent to-transparent" />
+              )}
+              <div
+                className={`absolute left-0 right-0 px-5 py-3.5 flex items-center justify-between text-xs text-[#FAF5EA] ${
+                  activeLayer === 'utilities'
+                    ? 'bottom-0 bg-[#140B08]/92 border-t border-[#C59F50]/30'
+                    : 'bottom-2 bg-transparent'
+                }`}
+              >
+                <span className="font-display font-medium text-[15px] sm:text-[17px] tracking-[0.07em] uppercase">
                   {currentLayer.index}. {currentLayer.title}
                 </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F2D99B]">
+                <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#F2D99B] border border-[#C59F50]/60 bg-[#140B08]/60 px-2.5 py-1 backdrop-blur-sm">
                   {currentLayer.badge}
                 </span>
               </div>
@@ -119,7 +136,7 @@ export const MasterPlanExplorer: React.FC<MasterPlanExplorerProps> = ({ onOpenSp
 
             {/* Clean Perspective Switcher Tabs */}
             <div className="p-6 sm:p-7 space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 border-b border-[#E6E3DB] pb-5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 border-b border-[#C59F50]/25 pb-5">
                 {planLayers.map((layer) => {
                   const active = activeLayer === layer.id;
                   return (
@@ -127,15 +144,15 @@ export const MasterPlanExplorer: React.FC<MasterPlanExplorerProps> = ({ onOpenSp
                       type="button"
                       key={layer.id}
                       onClick={() => setActiveLayer(layer.id)}
-                      className={`text-left px-4 py-2.5 rounded-sm text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`text-left px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap border ${
                         active
-                          ? 'bg-[#15271F] text-white'
-                          : 'bg-[#F5F4EF] text-[#2D3933] hover:text-[#15271F]'
+                          ? 'bg-[#190F0B] text-[#FAF5EA] border-[#190F0B]'
+                          : 'bg-[#FAF6EE] text-[#3B2D25] border-[#C59F50]/30 hover:border-[#7A5612] hover:text-[#1A120E]'
                       }`}
                     >
                       <span
                         className={`font-mono mr-2 ${
-                          active ? 'text-[#F2D99B]' : 'text-[#7A5612]'
+                          active ? 'text-[#E6C67E]' : 'text-[#7A5612]'
                         }`}
                       >
                         {layer.index}
@@ -154,8 +171,8 @@ export const MasterPlanExplorer: React.FC<MasterPlanExplorerProps> = ({ onOpenSp
                       key={layer.id}
                       className={
                         active
-                          ? 'text-sm text-[#0E1713] leading-relaxed'
-                          : 'text-xs text-[#2D3933] leading-relaxed pt-2.5 border-t border-[#ECEAE2]'
+                          ? 'text-sm text-[#1A120E] leading-relaxed'
+                          : 'text-xs text-[#3B2D25] leading-relaxed pt-2.5 border-t border-[#E6DAC3]'
                       }
                     >
                       <span className="font-mono text-[11px] font-semibold text-[#7A5612] mr-2">
@@ -170,45 +187,53 @@ export const MasterPlanExplorer: React.FC<MasterPlanExplorerProps> = ({ onOpenSp
           </div>
 
           {/* Right: Official Area Statement Ledger (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-white border border-[#E2DFD7] rounded-sm p-7 sm:p-8">
+          <div className="lg:col-span-5 flex flex-col justify-between bg-[#FFFDF8] border border-[#C59F50]/35 p-7 sm:p-8">
             <div>
-              <div className="flex items-baseline justify-between pb-5 border-b border-[#E6E3DB] mb-6">
+              <div className="flex items-baseline justify-between pb-5 border-b border-[#C59F50]/35 mb-6">
                 <div>
-                  <span className="text-[11px] uppercase tracking-[0.18em] text-[#7A5612] font-semibold block">
+                  <span className="text-[10.5px] uppercase tracking-[0.26em] text-[#7A5612] font-medium block">
                     Area Statement
                   </span>
-                  <h3 className="font-display text-2xl font-semibold text-[#15271F] mt-1">
+                  <h3 className="font-editorial text-[23px] sm:text-[26px] font-medium text-[#1A120E] tracking-[0.01em] mt-1">
                     Land Allocation Breakdown
                   </h3>
                 </div>
-                <span className="font-mono text-xs text-[#2D3933] tabular-nums">
+                <span className="font-mono text-[11px] text-[#5C3F0B] tabular-nums">
                   {AREA_STATEMENT.totalLandHectares} Ha
                 </span>
               </div>
 
               {/* Clean Key Totals Grid */}
-              <div className="grid grid-cols-2 gap-x-6 gap-y-4 pb-6 mb-6 border-b border-[#E6E3DB]">
+              <div className="grid grid-cols-2 gap-x-6 gap-y-5 pb-6 mb-6 border-b border-[#E6DAC3]">
                 <div>
-                  <span className="text-xs text-[#2D3933] block">Total Project Land</span>
-                  <span className="font-mono text-base font-semibold text-[#15271F] tabular-nums mt-0.5 block">
+                  <span className="text-[11px] uppercase tracking-[0.14em] text-[#5C3F0B] block">
+                    Total Project Land
+                  </span>
+                  <span className="font-mono text-base font-semibold text-[#1A120E] tabular-nums mt-1 block">
                     {AREA_STATEMENT.totalLandSqm.toLocaleString()} Sq.Mt.
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-[#2D3933] block">Net Layout Area</span>
-                  <span className="font-mono text-base font-semibold text-[#15271F] tabular-nums mt-0.5 block">
+                  <span className="text-[11px] uppercase tracking-[0.14em] text-[#5C3F0B] block">
+                    Net Layout Area
+                  </span>
+                  <span className="font-mono text-base font-semibold text-[#1A120E] tabular-nums mt-1 block">
                     {AREA_STATEMENT.netLandAreaSqm.toLocaleString()} Sq.Mt.
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-[#2D3933] block">Road Widening Reserve</span>
-                  <span className="font-mono text-sm font-medium text-[#0E1713] tabular-nums mt-0.5 block">
+                  <span className="text-[11px] uppercase tracking-[0.14em] text-[#5C3F0B] block">
+                    Road Widening Reserve
+                  </span>
+                  <span className="font-mono text-sm font-medium text-[#1A120E] tabular-nums mt-1 block">
                     {AREA_STATEMENT.roadWideningSqm} Sq.Mt.
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-[#2D3933] block">Boundary Wall (2.1m H)</span>
-                  <span className="font-mono text-sm font-medium text-[#0E1713] tabular-nums mt-0.5 block">
+                  <span className="text-[11px] uppercase tracking-[0.14em] text-[#5C3F0B] block">
+                    Boundary Wall (2.1m H)
+                  </span>
+                  <span className="font-mono text-sm font-medium text-[#1A120E] tabular-nums mt-1 block">
                     {AREA_STATEMENT.boundaryWallLengthM} RMT
                   </span>
                 </div>
@@ -219,12 +244,12 @@ export const MasterPlanExplorer: React.FC<MasterPlanExplorerProps> = ({ onOpenSp
                 {areaRows.map((row) => (
                   <div key={row.label}>
                     <div className="flex items-baseline justify-between text-xs mb-2 gap-3">
-                      <span className="font-medium text-[#0E1713]">{row.label}</span>
-                      <span className="font-mono text-[#15271F] font-semibold tabular-nums shrink-0">
+                      <span className="font-medium text-[#1A120E]">{row.label}</span>
+                      <span className="font-mono text-[#5C3F0B] font-semibold tabular-nums shrink-0">
                         {row.area} ({row.percent})
                       </span>
                     </div>
-                    <div className="w-full h-1.5 bg-[#ECEAE2] overflow-hidden">
+                    <div className="w-full h-1.5 bg-[#EDE4D3] overflow-hidden">
                       <div className={`h-full ${row.barClass}`} style={{ width: row.width }} />
                     </div>
                   </div>
@@ -232,17 +257,9 @@ export const MasterPlanExplorer: React.FC<MasterPlanExplorerProps> = ({ onOpenSp
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#E6E3DB] space-y-3">
-              <button
-                type="button"
-                onClick={onOpenSpecsSheet}
-                className="w-full px-5 py-3 text-xs uppercase tracking-[0.14em] font-semibold text-white bg-[#15271F] hover:bg-[#1F372C] rounded-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
-              >
-                <FileText className="w-3.5 h-3.5 text-[#F2D99B]" />
-                <span>View Official Specification Sheet</span>
-              </button>
-              <p className="text-[11px] text-[#2D3933] text-center">
-                52.75% of net area reserved for wide roads, parks & shared amenities
+            <div className="mt-8 pt-6 border-t border-[#E6DAC3]">
+              <p className="text-[10.5px] text-[#3B2D25] text-center">
+                52.75% of net area reserved for wide roads, parks &amp; shared amenities
               </p>
             </div>
           </div>

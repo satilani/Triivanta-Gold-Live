@@ -13,24 +13,35 @@ export const InvestorFaqSection: React.FC<InvestorFaqSectionProps> = ({
   onOpenBrochureModal,
 }) => {
   return (
-    <section id="faq" className="py-24 bg-[#F5F4EF] border-b border-[#E6E3DB]">
+    <section
+      id="faq"
+      className="py-24 tg-surface-linen border-b border-[#C59F50]/35"
+    >
       <div className="max-w-7xl mx-auto px-6">
+        {/* Folio Line */}
+        <div className="flex items-center justify-between text-[10.5px] uppercase tracking-[0.26em] text-[#7A5612] font-medium pb-5 mb-12 border-b border-[#C59F50]/30">
+          <span>08 — Due Diligence FAQ</span>
+          <span className="font-mono text-[#3B2D25] font-normal tracking-[0.16em]">
+            Verified Project Facts
+          </span>
+        </div>
+
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-14">
-          <div className="lg:col-span-7">
-            <p className="text-xs uppercase tracking-[0.22em] font-semibold text-[#7A5612] mb-3">
+          <div className="lg:col-span-7 border-l border-[#C59F50] pl-5 sm:pl-6">
+            <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.26em] font-medium text-[#7A5612] mb-2.5">
               Due Diligence · Verified Project Facts
             </p>
-            <h2 className="font-display font-medium text-3xl sm:text-5xl text-[#15271F] leading-[1.1] tracking-tight text-balance">
+            <h2 className="font-display font-medium text-[26px] sm:text-[32px] lg:text-[35px] text-[#1A120E] leading-[1.18] tracking-[0.05em] uppercase text-balance">
               Investor & Buyer Due-Diligence FAQ.
             </h2>
           </div>
 
           <div className="lg:col-span-5">
-            <p className="text-sm sm:text-base text-[#2D3933] leading-relaxed">
+            <p className="text-[13.5px] text-[#3B2D25] leading-[1.82]">
               Direct, factual answers covering U.P. RERA registration ({RERA_DETAILS.regNumber}),
-              Sultanpur Road & Purvanchal Expressway connectivity, plot sizes, PLC tiers, and active
-              on-site civil infrastructure.
+              Sultanpur Road &amp; Purvanchal Expressway connectivity, plot sizes, site visits, and
+              planned civic infrastructure.
             </p>
           </div>
         </div>
@@ -41,32 +52,34 @@ export const InvestorFaqSection: React.FC<InvestorFaqSectionProps> = ({
             <article
               key={item.id}
               id={item.id}
-              className="bg-white border border-[#E2DFD7] rounded-sm p-6 sm:p-8 flex flex-col justify-between"
+              className="bg-[#FFFDF8] border border-[#C59F50]/35 border-l-2 border-l-[#C59F50] p-6 sm:p-7 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between gap-3 text-[11px] uppercase tracking-[0.16em] mb-3">
+                <div className="flex items-center justify-between gap-3 text-[10px] uppercase tracking-[0.2em] mb-2.5">
                   <span className="font-mono font-semibold text-[#7A5612] tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <span className="text-[#2D3933] font-semibold">{item.category}</span>
+                  <span className="text-[#5C3F0B] font-medium">{item.category}</span>
                 </div>
-                <h3 className="font-display text-2xl font-semibold text-[#15271F] leading-snug">
+                <h3 className="font-editorial text-[22px] sm:text-[24px] font-medium text-[#1A120E] leading-snug tracking-[0.01em]">
                   {item.question}
                 </h3>
-                <p className="mt-3.5 text-sm text-[#2D3933] leading-[1.75]">{item.answer}</p>
+                <p className="mt-3 text-[13px] sm:text-[13.5px] text-[#3B2D25] leading-[1.8]">
+                  {item.answer}
+                </p>
               </div>
             </article>
           ))}
         </div>
 
         {/* Bottom Action Strip */}
-        <div className="mt-12 pt-8 border-t border-[#DCD8CE] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="text-xs sm:text-sm text-[#2D3933]">
+        <div className="mt-12 pt-8 border-t border-[#C59F50]/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-[12px] sm:text-[13px] text-[#3B2D25]">
             Ready to walk the site and review plot-wise availability? Connect directly with{' '}
-            <strong className="text-[#15271F]">{RERA_DETAILS.promoterName}</strong> at{' '}
+            <strong className="text-[#1A120E]">{RERA_DETAILS.promoterName}</strong> at{' '}
             <a
               href={RERA_DETAILS.helplineHref}
-              className="font-mono font-semibold text-[#15271F] hover:text-[#7A5612] tabular-nums"
+              className="font-mono font-semibold text-[#1A120E] hover:text-[#7A5612] tabular-nums"
             >
               {RERA_DETAILS.helplineDisplay}
             </a>
@@ -77,7 +90,7 @@ export const InvestorFaqSection: React.FC<InvestorFaqSectionProps> = ({
             <button
               type="button"
               onClick={onOpenBrochureModal}
-              className="px-5 py-3 text-xs uppercase tracking-[0.14em] font-semibold text-[#15271F] bg-white border border-[#D8D4CA] hover:border-[#15271F] rounded-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
+              className="px-5 py-3 text-[10.5px] uppercase tracking-[0.18em] font-semibold text-[#1A120E] bg-[#FFFDF8] border border-[#C59F50]/60 hover:border-[#7A5612] inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5 text-[#7A5612]" />
               <span>Project Dossier</span>
@@ -85,10 +98,10 @@ export const InvestorFaqSection: React.FC<InvestorFaqSectionProps> = ({
             <button
               type="button"
               onClick={onOpenVipModal}
-              className="px-5 py-3 text-xs uppercase tracking-[0.14em] font-semibold text-white bg-[#15271F] hover:bg-[#1F372C] rounded-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
+              className="px-5 py-3 text-[10.5px] uppercase tracking-[0.18em] font-semibold text-[#FAF5EA] bg-[#190F0B] hover:bg-[#2B1B14] border border-[#C59F50]/50 inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
             >
               <span>Book a Guided Site Visit</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#F2D99B]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#E6C67E]" />
             </button>
           </div>
         </div>

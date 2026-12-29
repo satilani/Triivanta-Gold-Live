@@ -119,25 +119,36 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
   };
 
   return (
-    <section id="collections" className="py-24 bg-white border-b border-[#E6E3DB]">
+    <section
+      id="collections"
+      className="py-24 tg-surface-linen border-b border-[#C59F50]/35"
+    >
       <div className="max-w-7xl mx-auto px-6">
+        {/* Folio Line */}
+        <div className="flex items-center justify-between text-[10.5px] uppercase tracking-[0.26em] text-[#7A5612] font-medium pb-5 mb-12 border-b border-[#C59F50]/30">
+          <span>04 — Plot Schedule</span>
+          <span className="font-mono text-[#3B2D25] font-normal tracking-[0.16em]">
+            36 Res. + 2 Semi-Comm. (A1/A2)
+          </span>
+        </div>
+
         {/* Section Header + Expand/Collapse Control */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div className="max-w-2xl">
-            <p className="text-xs uppercase tracking-[0.22em] font-semibold text-[#7A5612] mb-3">
+          <div className="max-w-2xl border-l border-[#C59F50] pl-5 sm:pl-6">
+            <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.26em] font-medium text-[#7A5612] mb-2.5">
               Sanctioned Plot Inventory · {AREA_STATEMENT.totalPlots} Exclusive Plots
             </p>
-            <h2 className="font-display font-medium text-3xl sm:text-5xl text-[#15271F] leading-[1.1] tracking-tight text-balance">
-              Phase 1 Plot Ledger &amp; Site Visit Selector.
+            <h2 className="font-display font-medium text-[26px] sm:text-[32px] lg:text-[35px] text-[#1A120E] leading-[1.18] tracking-[0.05em] uppercase text-balance">
+              Phase 1 Plot Ledger &amp; Site Visit Selector
             </h2>
-            <p className="mt-4 text-[#2D3933] text-sm sm:text-base leading-relaxed">
+            <p className="mt-4 text-[#3B2D25] text-[13.5px] sm:text-[14px] leading-[1.82]">
               Totaling{' '}
-              <span className="font-mono font-semibold text-[#0E1713] tabular-nums">
+              <span className="font-mono font-semibold text-[#1A120E] tabular-nums">
                 {AREA_STATEMENT.plottedAreaSqm.toLocaleString()} Sq.Mt.
               </span>{' '}
               across Plots 01–36, A-1 &amp; A-2. Shortlist your preferred plot dimensions, facing,
               and boulevard frontage below, then book a private guided site visit for direct
-              promoter pricing and live on-ground inspection.
+              promoter terms and live on-ground inspection.
             </p>
           </div>
 
@@ -146,13 +157,13 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
             onClick={() => setIsExpanded((prev) => !prev)}
             aria-expanded={isExpanded}
             aria-controls="plot-schedule-panel"
-            className="px-6 py-3.5 text-xs uppercase tracking-[0.14em] font-semibold text-white bg-[#15271F] hover:bg-[#1F372C] active:scale-[0.98] rounded-sm inline-flex items-center justify-center gap-2.5 transition-all whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-auto"
+            className="px-6 py-3 text-[10.5px] uppercase tracking-[0.18em] font-semibold text-[#FAF5EA] bg-[#190F0B] hover:bg-[#2B1B14] border border-[#C59F50]/50 active:scale-[0.98] inline-flex items-center justify-center gap-2.5 transition-all whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-auto"
           >
             <span>{isExpanded ? 'Hide Plot Schedule' : 'Expand All 38 Plots'}</span>
             {isExpanded ? (
-              <ChevronUp className="w-4 h-4 text-[#F2D99B]" />
+              <ChevronUp className="w-3.5 h-3.5 text-[#E6C67E]" />
             ) : (
-              <ChevronDown className="w-4 h-4 text-[#F2D99B]" />
+              <ChevronDown className="w-3.5 h-3.5 text-[#E6C67E]" />
             )}
           </button>
         </div>
@@ -166,37 +177,71 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
                 type="button"
                 key={band.id}
                 onClick={() => handleBandCardClick(band.id)}
-                className={`text-left p-6 rounded-sm border transition-all cursor-pointer flex flex-col justify-between min-h-[196px] ${
+                className={`text-left p-6 border transition-all cursor-pointer flex flex-col justify-between min-h-[204px] ${
                   isSelected
-                    ? 'bg-[#F5F4EF] border-[#15271F]'
-                    : 'bg-white border-[#E2DFD7] hover:border-[#9A7428]'
+                    ? 'bg-[#190F0B] text-[#FAF5EA] border-[#C59F50]'
+                    : 'bg-[#FFFDF8] text-[#1A120E] border-[#C59F50]/35 hover:border-[#7A5612]'
                 }`}
               >
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono text-[#7A5612] font-semibold tabular-nums">
+                  <span
+                    className={`font-mono font-semibold tabular-nums ${
+                      isSelected ? 'text-[#E6C67E]' : 'text-[#7A5612]'
+                    }`}
+                  >
                     {band.index}
                   </span>
-                  <span className="font-mono text-[#2D3933] tabular-nums">
+                  <span
+                    className={`font-mono tabular-nums ${
+                      isSelected ? 'text-[#E9DEC7]' : 'text-[#3B2D25]'
+                    }`}
+                  >
                     {band.count} Plots
                   </span>
                 </div>
 
                 <div className="mt-5">
-                  <h3 className="font-display text-2xl font-semibold text-[#15271F]">
+                  <h3
+                    className={`font-editorial text-[23px] font-medium tracking-[0.01em] ${
+                      isSelected ? 'text-[#FAF5EA]' : 'text-[#1A120E]'
+                    }`}
+                  >
                     {band.title}
                   </h3>
-                  <div className="text-xs text-[#2D3933] mt-0.5">{band.subTypes}</div>
-                  <div className="mt-3 font-mono text-xs font-semibold text-[#0E1713] tabular-nums">
+                  <div
+                    className={`text-xs mt-0.5 ${
+                      isSelected ? 'text-[#E2D4BA]' : 'text-[#3B2D25]'
+                    }`}
+                  >
+                    {band.subTypes}
+                  </div>
+                  <div
+                    className={`mt-3 font-mono text-xs font-semibold tabular-nums ${
+                      isSelected ? 'text-[#F2D99B]' : 'text-[#1A120E]'
+                    }`}
+                  >
                     {band.rangeSqft}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-[#7A5612] font-medium">
+                  <div
+                    className={`mt-0.5 text-[11px] font-medium ${
+                      isSelected ? 'text-[#E6C67E]' : 'text-[#7A5612]'
+                    }`}
+                  >
                     {band.positioningNote}
                   </div>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-[#ECEAE2] flex items-center justify-between text-xs font-medium text-[#15271F]">
+                <div
+                  className={`mt-5 pt-3 border-t flex items-center justify-between text-xs font-medium ${
+                    isSelected
+                      ? 'border-[#C59F50]/30 text-[#FAF5EA]'
+                      : 'border-[#E6DAC3] text-[#1A120E]'
+                  }`}
+                >
                   <span>Inspect plots</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#7A5612]" />
+                  <ArrowUpRight
+                    className={`w-3.5 h-3.5 ${isSelected ? 'text-[#E6C67E]' : 'text-[#7A5612]'}`}
+                  />
                 </div>
               </button>
             );
@@ -204,11 +249,11 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
         </div>
 
         {/* Interactive Plot Shortlist & Site Visit Bar (Always Accessible) */}
-        <div className="bg-[#F5F4EF] border border-[#E2DFD7] rounded-sm p-6 sm:p-8">
+        <div className="bg-[#FFFDF8] border border-[#C59F50]/40 p-6 sm:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left: Selector & Positioning Tiers (7 cols) */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#7A5612]">
+              <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] font-semibold text-[#7A5612]">
                 <Compass className="w-4 h-4 shrink-0" />
                 <span>Interactive Plot Shortlist for Your Site Visit</span>
               </div>
@@ -217,7 +262,7 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
                 <div>
                   <label
                     htmlFor="plot-estimator-select"
-                    className="block text-[11px] uppercase tracking-[0.14em] font-semibold text-[#0E1713] mb-2"
+                    className="block text-[11px] uppercase tracking-[0.14em] font-semibold text-[#1A120E] mb-2"
                   >
                     Select Plot Number
                   </label>
@@ -225,7 +270,7 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
                     id="plot-estimator-select"
                     value={selectedPlotNo}
                     onChange={(e) => setSelectedPlotNo(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-sm bg-white border border-[#D8D4CA] text-[#0E1713] text-sm font-medium focus:border-[#15271F] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#FAF6EE] border border-[#C59F50]/45 text-[#1A120E] text-sm font-medium focus:border-[#7A5612] focus:outline-none"
                   >
                     {SANCTIONED_PLOTS.map((plot) => (
                       <option key={plot.plotNo} value={plot.plotNo}>
@@ -236,15 +281,15 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
                   </select>
                 </div>
 
-                <div className="p-3 bg-white border border-[#E2DFD7] rounded-sm flex flex-col justify-center">
-                  <span className="text-[10px] uppercase tracking-[0.14em] text-[#2D3933]">
+                <div className="p-3 bg-[#FAF6EE] border border-[#C59F50]/30 flex flex-col justify-center">
+                  <span className="text-[10px] uppercase tracking-[0.16em] text-[#5C3F0B]">
                     Plot Profile
                   </span>
-                  <span className="text-xs sm:text-sm font-semibold text-[#15271F] mt-0.5">
+                  <span className="text-xs sm:text-sm font-semibold text-[#1A120E] mt-0.5">
                     {selectedPlot.plotType} · {selectedPlot.facing} Facing ·{' '}
                     <span className="font-mono">{selectedPlot.dimensionsFeet}</span>
                   </span>
-                  <span className="text-[11px] text-[#2D3933] mt-0.5">
+                  <span className="text-[11px] text-[#3B2D25] mt-0.5">
                     {selectedPlot.frontageRoad}
                   </span>
                 </div>
@@ -255,9 +300,9 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
                 {TOWNSHIP_VISION.positioningTiers.map((tier) => (
                   <div
                     key={tier.label}
-                    className="px-3.5 py-2.5 bg-white border border-[#E6E3DB] rounded-sm"
+                    className="px-3.5 py-2.5 bg-[#FAF6EE] border border-[#C59F50]/25"
                   >
-                    <div className="text-xs font-semibold text-[#15271F]">{tier.label}</div>
+                    <div className="text-xs font-semibold text-[#1A120E]">{tier.label}</div>
                     <div className="text-[11px] font-medium text-[#7A5612] mt-0.5">
                       {tier.subtitle}
                     </div>
@@ -267,25 +312,25 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
             </div>
 
             {/* Right: Selected Plot Site-Visit Card (5 cols) */}
-            <div className="lg:col-span-5 bg-[#15271F] text-white rounded-sm p-6 sm:p-7 flex flex-col justify-between space-y-5">
+            <div className="lg:col-span-5 tg-surface-espresso text-[#FAF5EA] border border-[#C59F50]/45 p-6 sm:p-7 flex flex-col justify-between space-y-5">
               <div>
-                <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-[#F2D99B]">
+                <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#E6C67E]">
                   <span>{`Plot ${selectedPlot.plotNo} · ${selectedPlot.plotType}`}</span>
                   <span className="font-mono tabular-nums">{selectedPlot.facing} Facing</span>
                 </div>
 
                 <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="font-display text-3xl sm:text-4xl font-semibold text-white tabular-nums">
+                  <span className="font-sans text-[30px] font-medium text-[#FAF5EA] tracking-[0.02em] tabular-nums">
                     {`${selectedPlot.areaSqft.toLocaleString('en-IN')} Sq.Ft.`}
                   </span>
-                  <span className="font-mono text-xs text-[#F2D99B] tabular-nums">
+                  <span className="font-mono text-[11px] text-[#E6C67E] tabular-nums">
                     {`(${selectedPlot.areaSqm.toFixed(2)} Sq.Mt.)`}
                   </span>
                 </div>
 
-                <div className="mt-2 text-xs text-white/95">
-                  {selectedPlot.frontageRoad} · Pricing &amp; allotment terms shared in person
-                  during your guided site visit.
+                <div className="mt-2 text-[12px] text-[#E9DEC7] leading-relaxed">
+                  {selectedPlot.frontageRoad} · Allotment terms &amp; walkthrough scheduled in
+                  person during your guided site visit.
                 </div>
               </div>
 
@@ -293,12 +338,12 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
                 <button
                   type="button"
                   onClick={() => handleEnquirePlot(selectedPlot)}
-                  className="w-full py-3 px-5 text-xs uppercase tracking-[0.14em] font-semibold text-[#15271F] bg-white hover:bg-[#F5F4EF] rounded-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-3 px-5 text-[10.5px] uppercase tracking-[0.18em] font-semibold text-[#190F0B] bg-gradient-to-r from-[#E6C67E] via-[#F2D99B] to-[#D4AF5A] hover:brightness-105 inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   <span>{`Book Guided Visit for Plot ${selectedPlot.plotNo}`}</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#7A5612]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#190F0B]" />
                 </button>
-                <p className="text-[11px] text-white/95 leading-relaxed">
+                <p className="text-[11px] text-[#DED0B6] leading-relaxed">
                   Walk the actual plot boundaries, inspect road widths, and receive direct promoter
                   allotment terms on ground.
                 </p>
@@ -311,7 +356,7 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
         <div
           id="plot-schedule-panel"
           className={
-            isExpanded ? 'mt-10 pt-8 border-t border-[#E6E3DB] space-y-6' : 'sr-only'
+            isExpanded ? 'mt-10 pt-8 border-t border-[#C59F50]/35 space-y-6' : 'sr-only'
           }
         >
           {/* Filter Bar + Search + Unit Switcher */}
@@ -322,10 +367,10 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
                   type="button"
                   key={opt.id}
                   onClick={() => setFilter(opt.id)}
-                  className={`px-3.5 py-2 rounded-sm text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap border ${
                     filter === opt.id
-                      ? 'bg-[#15271F] text-white'
-                      : 'bg-[#F5F4EF] text-[#2D3933] hover:text-[#15271F]'
+                      ? 'bg-[#190F0B] text-[#FAF5EA] border-[#190F0B]'
+                      : 'bg-[#FFFDF8] text-[#3B2D25] border-[#C59F50]/30 hover:border-[#7A5612] hover:text-[#1A120E]'
                   }`}
                 >
                   {opt.label}
@@ -336,25 +381,25 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
             <div className="flex flex-wrap items-center gap-3">
               {/* Live Search Input */}
               <div className="relative flex-1 sm:flex-initial min-w-[240px]">
-                <Search className="w-3.5 h-3.5 text-[#2D3933] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-[#5C3F0B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search Plot, Facing, Type, Sq.Ft..."
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-sm bg-[#F5F4EF] border border-[#E2DFD7] text-[#0E1713] placeholder-[#4D5A53] focus:bg-white focus:border-[#15271F] focus:outline-none"
+                  className="w-full pl-9 pr-3 py-2 text-xs bg-[#FFFDF8] border border-[#C59F50]/40 text-[#1A120E] placeholder-[#6B5A4E] focus:border-[#7A5612] focus:outline-none"
                 />
               </div>
 
               {/* Unit Switcher */}
-              <div className="inline-flex items-center p-1 rounded-sm bg-[#F5F4EF] border border-[#E2DFD7] shrink-0">
+              <div className="inline-flex items-center p-1 bg-[#FFFDF8] border border-[#C59F50]/40 shrink-0">
                 <button
                   type="button"
                   onClick={() => setUnit('sqft')}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-sm transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     unit === 'sqft'
-                      ? 'bg-[#15271F] text-white'
-                      : 'text-[#2D3933] hover:text-[#15271F]'
+                      ? 'bg-[#190F0B] text-[#FAF5EA]'
+                      : 'text-[#3B2D25] hover:text-[#1A120E]'
                   }`}
                 >
                   Sq.Ft.
@@ -362,10 +407,10 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
                 <button
                   type="button"
                   onClick={() => setUnit('sqm')}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-sm transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     unit === 'sqm'
-                      ? 'bg-[#15271F] text-white'
-                      : 'text-[#2D3933] hover:text-[#15271F]'
+                      ? 'bg-[#190F0B] text-[#FAF5EA]'
+                      : 'text-[#3B2D25] hover:text-[#1A120E]'
                   }`}
                 >
                   Sq.Mt.
@@ -374,32 +419,32 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
             </div>
           </div>
 
-          {/* Clean Architectural Data Table */}
-          <div className="border border-[#E2DFD7] rounded-sm bg-white overflow-hidden">
+          {/* Clean Brochure-Styled Data Table */}
+          <div className="border border-[#C59F50]/40 bg-[#FFFDF8] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#F5F4EF] border-b border-[#E2DFD7] text-[11px] uppercase tracking-[0.14em] text-[#2D3933]">
-                    <th className="py-3.5 px-4 font-semibold">Plot No.</th>
-                    <th className="py-3.5 px-4 font-semibold">Type</th>
-                    <th className="py-3.5 px-4 font-semibold">
+                  <tr className="bg-[#190F0B] text-[10px] uppercase tracking-[0.18em] text-[#E6C67E]">
+                    <th className="py-3 px-4 font-semibold">Plot No.</th>
+                    <th className="py-3 px-4 font-semibold">Type</th>
+                    <th className="py-3 px-4 font-semibold">
                       Dimensions ({unit === 'sqft' ? 'Feet' : 'Meters'})
                     </th>
-                    <th className="py-3.5 px-4 font-semibold">
+                    <th className="py-3 px-4 font-semibold">
                       Area ({unit === 'sqft' ? 'Sq.Ft.' : 'Sq.Mt.'})
                     </th>
-                    <th className="py-3.5 px-4 font-semibold">Facing</th>
-                    <th className="py-3.5 px-4 font-semibold">Road Frontage</th>
-                    <th className="py-3.5 px-4 font-semibold">Allotment Pricing</th>
-                    <th className="py-3.5 px-4 font-semibold text-right">Action</th>
+                    <th className="py-3 px-4 font-semibold">Facing</th>
+                    <th className="py-3 px-4 font-semibold">Road Frontage</th>
+                    <th className="py-3 px-4 font-semibold">Allotment Details</th>
+                    <th className="py-3 px-4 font-semibold text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#ECEAE2] text-sm">
+                <tbody className="divide-y divide-[#E6DAC3] text-[12px]">
                   {filteredPlots.length === 0 ? (
                     <tr>
                       <td
                         colSpan={8}
-                        className="py-10 px-5 text-center text-xs text-[#2D3933]"
+                        className="py-10 px-5 text-center text-xs text-[#3B2D25]"
                       >
                         No plots match “{searchQuery}”. Try searching by plot number (e.g. 32,
                         A-1), facing (East, West, North), or type (Elite, Grand, Classic).
@@ -413,27 +458,27 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
                           key={plot.plotNo}
                           onClick={() => setSelectedPlotNo(plot.plotNo)}
                           className={`transition-colors cursor-pointer ${
-                            isShortlistActive ? 'bg-[#F5F4EF]' : 'hover:bg-[#FAF9F5]'
+                            isShortlistActive ? 'bg-[#F3EBDE]' : 'hover:bg-[#FAF6EE]'
                           }`}
                         >
-                          <td className="py-3.5 px-4 font-display text-base font-semibold text-[#15271F] tabular-nums whitespace-nowrap">
+                          <td className="py-3 px-4 font-display text-[14px] font-semibold text-[#1A120E] tracking-[0.04em] tabular-nums whitespace-nowrap">
                             {`Plot ${plot.plotNo}`}
                           </td>
-                          <td className="py-3.5 px-4 text-xs font-medium text-[#0E1713] whitespace-nowrap">
+                          <td className="py-3.5 px-4 text-xs font-medium text-[#1A120E] whitespace-nowrap">
                             {plot.plotType}
                           </td>
-                          <td className="py-3.5 px-4 font-mono text-xs text-[#2D3933] tabular-nums whitespace-nowrap">
+                          <td className="py-3.5 px-4 font-mono text-xs text-[#3B2D25] tabular-nums whitespace-nowrap">
                             {unit === 'sqft' ? plot.dimensionsFeet : plot.sizeMeters}
                           </td>
-                          <td className="py-3.5 px-4 font-mono text-xs font-semibold text-[#15271F] tabular-nums whitespace-nowrap">
+                          <td className="py-3.5 px-4 font-mono text-xs font-semibold text-[#1A120E] tabular-nums whitespace-nowrap">
                             {unit === 'sqft'
                               ? `${plot.areaSqft.toLocaleString('en-IN')} Sq.Ft.`
                               : `${plot.areaSqm.toFixed(2)} Sq.Mt.`}
                           </td>
-                          <td className="py-3.5 px-4 text-xs text-[#2D3933] whitespace-nowrap">
+                          <td className="py-3.5 px-4 text-xs text-[#3B2D25] whitespace-nowrap">
                             {plot.facing}
                           </td>
-                          <td className="py-3.5 px-4 text-xs text-[#2D3933] whitespace-nowrap">
+                          <td className="py-3.5 px-4 text-xs text-[#3B2D25] whitespace-nowrap">
                             {plot.frontageRoad}
                           </td>
                           <td className="py-3.5 px-4 text-xs font-medium text-[#7A5612] whitespace-nowrap">
@@ -447,7 +492,7 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
                                 setSelectedPlotNo(plot.plotNo);
                                 handleEnquirePlot(plot);
                               }}
-                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#15271F] hover:text-[#7A5612] transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#1A120E] hover:text-[#7A5612] transition-colors cursor-pointer"
                             >
                               <span>Book Visit</span>
                               <ArrowUpRight className="w-3.5 h-3.5 text-[#7A5612]" />
@@ -461,16 +506,16 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
               </table>
             </div>
 
-            <div className="px-5 py-3.5 bg-[#F5F4EF] border-t border-[#E2DFD7] flex flex-wrap items-center justify-between gap-3 text-xs text-[#2D3933]">
+            <div className="px-5 py-3.5 bg-[#FAF6EE] border-t border-[#C59F50]/35 flex flex-wrap items-center justify-between gap-3 text-xs text-[#3B2D25]">
               <span>
-                Showing <strong className="text-[#15271F]">{filteredPlots.length}</strong> of{' '}
+                Showing <strong className="text-[#1A120E]">{filteredPlots.length}</strong> of{' '}
                 {AREA_STATEMENT.totalPlots} Phase 1 plots · Click any row to shortlist for your
                 guided site visit
               </span>
               <button
                 type="button"
                 onClick={() => setIsExpanded(false)}
-                className="font-semibold text-[#15271F] hover:text-[#7A5612] inline-flex items-center gap-1 cursor-pointer"
+                className="font-semibold text-[#1A120E] hover:text-[#7A5612] inline-flex items-center gap-1 cursor-pointer"
               >
                 <span>Collapse Plot Schedule</span>
                 <ChevronUp className="w-3.5 h-3.5" />
