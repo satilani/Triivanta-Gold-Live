@@ -6,6 +6,7 @@ import { RERA_DETAILS } from '../data/rera';
 import { BrochureLead } from './BrochureModal';
 import { formatAttributionLine } from '../utils/attribution';
 import { formatIndianPhone, normalizeIndianPhone } from '../utils/validation';
+import { submitLeadToEndpoint } from '../utils/leadCapture';
 
 interface VipRegistrationProps {
   preselectedPlot?: string;
@@ -92,6 +93,15 @@ export const VipRegistration: React.FC<VipRegistrationProps> = ({
         phone: newPass.phone,
         plotInterest: newPass.configuration,
         capturedAt: new Date().toISOString(),
+      });
+      submitLeadToEndpoint({
+        source: 'vip-registration',
+        tokenId: newPass.tokenId,
+        fullName: newPass.fullName,
+        phone: newPass.phone,
+        plotInterest: newPass.configuration,
+        preferredVisitDate: visitDate || undefined,
+        notes: formData.notes?.trim() || undefined,
       });
       setIsSubmitting(false);
     }, 300);

@@ -25,7 +25,7 @@ export const INVESTOR_FAQS: InvestorFaqItem[] = [
     category: 'Plot Inventory',
     question: 'What plot categories, sizes, and facings are available in Phase 1?',
     answer:
-      'Phase 1 offers 38 demarcated freehold residential plots (Plots 01–36, A-1, and A-2) spanning 8,842.53 Sq.Mt. of plotted area with East, West, and North facings. Buyers can choose across Classic (30\'×55\', 1,650 Sq.Ft.), Executive (30\'×65\', 1,775–1,950 Sq.Ft.), Special (36\'×55\', 1,980 Sq.Ft.), Premium (32\'-6"×65\', 2,112 Sq.Ft.), Grand (40\'×65\', 2,600 Sq.Ft.), Elite (40\'×80\', 3,200 Sq.Ft.), and Signature Shape plots up to 4,589 Sq.Ft.',
+      'Phase 1 offers 38 demarcated freehold plots (36 residential plots 01–36 + 2 semi-commercial plots A-1 & A-2) spanning 8,842.53 Sq.Mt. of plotted area with East, West, and North facings. Buyers can choose across Classic (30\'×55\', 1,650 Sq.Ft.), Executive (30\'×65\', 1,775–1,950 Sq.Ft.), Special (36\'×55\', 1,980 Sq.Ft.), Premium (32\'-6"×65\', 2,112 Sq.Ft.), Grand (40\'×65\', 2,600 Sq.Ft.), Elite (40\'×80\', 3,200 Sq.Ft.), and Signature Shape plots up to 4,589 Sq.Ft.',
   },
   {
     id: 'pricing-and-plc-structure',

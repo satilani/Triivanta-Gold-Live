@@ -61,7 +61,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenVipModal }) => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-[#E6C67E] hover:bg-white/10 rounded-sm border border-[#C59F50]/40 cursor-pointer"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#E6C67E] hover:bg-white/10 rounded-sm border border-[#C59F50]/40 cursor-pointer"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -78,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenVipModal }) => {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-1.5 border-b border-[#C59F50]/15 hover:text-[#E6C67E] transition-colors"
+                className="min-h-[44px] flex items-center border-b border-[#C59F50]/15 hover:text-[#E6C67E] transition-colors"
               >
                 {item.label}
               </a>
@@ -91,7 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenVipModal }) => {
                 setMobileMenuOpen(false);
                 onOpenVipModal();
               }}
-              className="w-full py-3 text-[10.5px] uppercase tracking-[0.18em] font-semibold text-[#160D09] bg-gradient-to-r from-[#E9CD88] to-[#D4AE5C] rounded-sm text-center cursor-pointer"
+              className="w-full min-h-[44px] py-3 text-[10.5px] uppercase tracking-[0.18em] font-semibold text-[#160D09] bg-gradient-to-r from-[#E9CD88] to-[#D4AE5C] rounded-sm text-center cursor-pointer"
             >
               Book a Guided Site Visit
             </button>

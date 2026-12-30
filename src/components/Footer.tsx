@@ -214,7 +214,7 @@ export const Footer: React.FC<FooterProps> = ({
           </button>
 
           <p className="mt-3 text-[11px] text-[#C8B99D] leading-relaxed">
-            Architectural visuals are artistic impressions. Development, plot dimensions, and civic
+            All visuals are Artistic Architectural Renders. Development, plot dimensions, and civic
             works strictly adhere to U.P. RERA Form C and official project specifications.
           </p>
         </div>

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export interface LightboxRenderItem {
@@ -6,6 +6,8 @@ export interface LightboxRenderItem {
   title: string;
   subtitle: string;
   alt: string;
+  width: number;
+  height: number;
 }
 
 interface RenderLightboxProps {
@@ -22,6 +24,18 @@ export const RenderLightbox: React.FC<RenderLightboxProps> = ({
   onChangeIndex,
 }) => {
   const isOpen = activeIndex !== null && items[activeIndex] !== undefined;
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
+    return () => {
+      previousFocusRef.current?.focus?.();
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen || activeIndex === null) return;
@@ -62,7 +76,7 @@ export const RenderLightbox: React.FC<RenderLightboxProps> = ({
       <div className="flex items-center justify-between gap-4 max-w-7xl w-full mx-auto">
         <div className="min-w-0">
           <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2D99B] block">
-            {`Actual Project Render · ${String(activeIndex + 1).padStart(2, '0')} / ${String(
+            {`Artistic Architectural Render · ${String(activeIndex + 1).padStart(2, '0')} / ${String(
               items.length
             ).padStart(2, '0')}`}
           </span>
@@ -72,9 +86,10 @@ export const RenderLightbox: React.FC<RenderLightboxProps> = ({
         </div>
 
         <button
+          ref={closeButtonRef}
           type="button"
           onClick={onClose}
-          className="p-2.5 text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-sm transition-colors cursor-pointer shrink-0"
+          className="min-w-[44px] min-h-[44px] flex items-center justify-center text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-sm transition-colors cursor-pointer shrink-0"
           aria-label="Close full-screen view"
         >
           <X className="w-5 h-5" />
@@ -93,7 +108,7 @@ export const RenderLightbox: React.FC<RenderLightboxProps> = ({
             type="button"
             onClick={handlePrev}
             aria-label="Previous render"
-            className="absolute left-0 sm:left-3 z-10 p-2.5 text-[#FAF5EA] bg-[#140B08]/80 hover:bg-[#190F0B] border border-[#C59F50]/50 transition-colors cursor-pointer"
+            className="absolute left-0 sm:left-3 z-10 min-w-[44px] min-h-[44px] flex items-center justify-center text-[#FAF5EA] bg-[#140B08]/80 hover:bg-[#190F0B] border border-[#C59F50]/50 transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -101,8 +116,11 @@ export const RenderLightbox: React.FC<RenderLightboxProps> = ({
 
         <img
           src={current.src}
+          width={current.width}
+          height={current.height}
+          decoding="async"
           alt={current.alt}
-          className="max-h-[74vh] max-w-full object-contain rounded-sm border border-white/15 shadow-2xl"
+          className="max-h-[74vh] max-w-full w-auto h-auto object-contain rounded-sm border border-white/15 shadow-2xl"
           referrerPolicy="no-referrer"
         />
 
@@ -111,7 +129,7 @@ export const RenderLightbox: React.FC<RenderLightboxProps> = ({
             type="button"
             onClick={handleNext}
             aria-label="Next render"
-            className="absolute right-0 sm:right-3 z-10 p-2.5 text-[#FAF5EA] bg-[#140B08]/80 hover:bg-[#190F0B] border border-[#C59F50]/50 transition-colors cursor-pointer"
+            className="absolute right-0 sm:right-3 z-10 min-w-[44px] min-h-[44px] flex items-center justify-center text-[#FAF5EA] bg-[#140B08]/80 hover:bg-[#190F0B] border border-[#C59F50]/50 transition-colors cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -128,7 +146,7 @@ export const RenderLightbox: React.FC<RenderLightboxProps> = ({
                 key={item.title}
                 type="button"
                 onClick={() => onChangeIndex(idx)}
-                className={`px-2.5 py-1 text-[11px] font-mono rounded-sm border transition-colors cursor-pointer ${
+                className={`min-w-[44px] min-h-[44px] flex items-center justify-center px-2.5 text-[11px] font-mono rounded-sm border transition-colors cursor-pointer ${
                   idx === activeIndex
                     ? 'bg-[#E6C67E] text-[#190F0B] border-[#E6C67E] font-semibold'
                     : 'bg-transparent text-[#EFE7D8] border-[#C59F50]/40 hover:border-[#E6C67E]'

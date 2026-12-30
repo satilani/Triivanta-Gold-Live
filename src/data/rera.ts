@@ -58,7 +58,7 @@ export const RERA_DETAILS = {
   websiteDisplay: 'www.triivantagold.com',
   websiteUrl: 'https://www.triivantagold.com',
   qrImagePath: `${BASE_URL}assets/rera-qr.png`,
-  brochurePdfPath: `${BASE_URL}assets/aistudio/TRIIVANTA_GOLD___Official_20-Page_Brochure-1_compressed__1__d4a653bf.pdf`,
+  brochurePdfPath: `${BASE_URL}assets/TRIIVANTA_GOLD_Brochure.pdf`,
   logoPath: `${BASE_URL}assets/triivanta-monogram.webp`,
   coordinates: '26°47\'31.6"N, 81°07\'57.3"E',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=26.792111,81.132583',

@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { MessageCircle, Phone } from 'lucide-react';
 import { RERA_DETAILS } from '../data/rera';
+import { captureAttribution, formatAttributionLine } from '../utils/attribution';
 
 export const QuickContactFab: React.FC = () => {
   const [visible, setVisible] = useState(false);
+  const [attributionLine, setAttributionLine] = useState('');
 
   useEffect(() => {
+    captureAttribution();
+    setAttributionLine(formatAttributionLine());
+
     const onScroll = () => {
       setVisible(window.scrollY > window.innerHeight * 0.45);
     };
@@ -15,7 +20,7 @@ export const QuickContactFab: React.FC = () => {
   }, []);
 
   const whatsappHref = `${RERA_DETAILS.whatsappBaseUrl}?text=${encodeURIComponent(
-    'Hello TRIIVANTA GOLD, I would like details and to schedule a guided site visit.'
+    `Hello TRIIVANTA GOLD, I would like details and to schedule a guided site visit.${attributionLine}`
   )}`;
 
   return (

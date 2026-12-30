@@ -6,6 +6,8 @@ import { RenderLightbox, LightboxRenderItem } from './RenderLightbox';
 const AMENITY_RENDERS: LightboxRenderItem[] = [
   {
     src: PROJECT_RENDERS.kidsPlayZone,
+    width: 1440,
+    height: 810,
     title: 'Kids Play Zone & Central Park',
     subtitle:
       'Dedicated fenced play arena with soft rubberized flooring, swings, slides, climbing frame, sandpit, and open central lawn views.',
@@ -13,6 +15,8 @@ const AMENITY_RENDERS: LightboxRenderItem[] = [
   },
   {
     src: PROJECT_RENDERS.mainRoadDay,
+    width: 1440,
+    height: 810,
     title: '60 Ft. Main Boulevard — Day View',
     subtitle:
       'Divided palm-lined main avenue featuring a flowering central median, twin-arm LED street lamps, paver walkways, and demarcated green plots.',
@@ -20,6 +24,8 @@ const AMENITY_RENDERS: LightboxRenderItem[] = [
   },
   {
     src: PROJECT_RENDERS.seniorCitizenSitouts,
+    width: 1440,
+    height: 810,
     title: 'Senior Citizen Sit-outs & Wellness Court',
     subtitle:
       'Shaded cobblestone seating plaza with ornate wooden and wrought-iron benches, flowering planters, pergolas, and calm palm-lined park views.',
@@ -27,6 +33,8 @@ const AMENITY_RENDERS: LightboxRenderItem[] = [
   },
   {
     src: PROJECT_RENDERS.mainEntranceSunset,
+    width: 1600,
+    height: 1065,
     title: '100-Foot Grand Entrance — Sunset View',
     subtitle:
       'Monumental sculpted pillars, illuminated TRIIVANTA GOLD monolith totem, paved arrival roundabout, guardhouse, and royal palm backdrop.',
@@ -68,7 +76,7 @@ export const AmenitiesBento: React.FC = () => {
         <div className="flex items-center justify-between text-[10.5px] uppercase tracking-[0.26em] text-[#7A5612] font-medium pb-5 mb-12 border-b border-[#C59F50]/30">
           <span>05 — Lifestyle Amenities</span>
           <span className="font-mono text-[#3B2D25] font-normal tracking-[0.16em]">
-            Actual Project Renders
+            Artistic Architectural Renders
           </span>
         </div>
 
@@ -107,7 +115,7 @@ export const AmenitiesBento: React.FC = () => {
               type="button"
               onClick={() => setLightboxIndex(0)}
               aria-label="Inspect full-size Kids Play Zone render"
-              className="absolute top-4 right-4 z-20 p-2.5 bg-[#140B08]/75 hover:bg-[#190F0B] border border-[#C59F50]/50 text-[#FAF5EA] backdrop-blur-sm transition-colors cursor-pointer"
+              className="absolute top-4 right-4 z-20 min-w-[44px] min-h-[44px] flex items-center justify-center bg-[#140B08]/75 hover:bg-[#190F0B] border border-[#C59F50]/50 text-[#FAF5EA] backdrop-blur-sm transition-colors cursor-pointer"
             >
               <Maximize2 className="w-4 h-4 text-[#E6C67E]" />
             </button>
@@ -117,7 +125,7 @@ export const AmenitiesBento: React.FC = () => {
                 <span aria-hidden="true">·</span>
                 <span>{AREA_STATEMENT.greenAreaSqm.toLocaleString()} Sq.Mt. (15%)</span>
                 <span aria-hidden="true">·</span>
-                <span>Actual Render</span>
+                <span>Artistic Architectural Render</span>
               </div>
               <h3 className="font-editorial text-[24px] sm:text-[28px] font-medium text-[#FAF5EA] tracking-[0.01em] leading-snug">
                 Kids Play Zone &amp; Central Green Park
@@ -147,7 +155,7 @@ export const AmenitiesBento: React.FC = () => {
               type="button"
               onClick={() => setLightboxIndex(1)}
               aria-label="Inspect full-size Main Road Day View render"
-              className="absolute top-4 right-4 z-20 p-2.5 bg-[#140B08]/75 hover:bg-[#190F0B] border border-[#C59F50]/50 text-[#FAF5EA] backdrop-blur-sm transition-colors cursor-pointer"
+              className="absolute top-4 right-4 z-20 min-w-[44px] min-h-[44px] flex items-center justify-center bg-[#140B08]/75 hover:bg-[#190F0B] border border-[#C59F50]/50 text-[#FAF5EA] backdrop-blur-sm transition-colors cursor-pointer"
             >
               <Maximize2 className="w-4 h-4 text-[#E6C67E]" />
             </button>
@@ -187,7 +195,7 @@ export const AmenitiesBento: React.FC = () => {
               type="button"
               onClick={() => setLightboxIndex(2)}
               aria-label="Inspect full-size Senior Citizen Sit-outs render"
-              className="absolute top-4 right-4 z-10 px-3 py-2 bg-[#140B08]/75 hover:bg-[#190F0B] border border-[#C59F50]/50 text-[11px] uppercase tracking-[0.14em] text-[#FAF5EA] font-medium inline-flex items-center gap-1.5 backdrop-blur-sm transition-colors cursor-pointer"
+              className="absolute top-4 right-4 z-10 min-w-[44px] min-h-[44px] px-3 py-2 bg-[#140B08]/75 hover:bg-[#190F0B] border border-[#C59F50]/50 text-[11px] uppercase tracking-[0.14em] text-[#FAF5EA] font-medium inline-flex items-center justify-center gap-1.5 backdrop-blur-sm transition-colors cursor-pointer"
             >
               <Maximize2 className="w-3.5 h-3.5 text-[#E6C67E]" />
               <span className="hidden sm:inline">View Full Render</span>
@@ -199,7 +207,7 @@ export const AmenitiesBento: React.FC = () => {
               <div className="flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-[#7A5612] font-medium mb-3">
                 <span>Multigenerational Living</span>
                 <span aria-hidden="true">·</span>
-                <span>Actual Project Render</span>
+                <span>Artistic Architectural Render</span>
               </div>
               <h3 className="font-editorial text-[25px] sm:text-[29px] font-medium text-[#1A120E] leading-tight tracking-[0.01em]">
                 Senior Citizen Sit-outs &amp; Wellness Court

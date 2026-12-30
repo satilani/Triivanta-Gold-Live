@@ -25,13 +25,17 @@ const ENTRANCE_METRICS = [
 const GALLERY_ITEMS: LightboxRenderItem[] = [
   {
     src: PROJECT_RENDERS.mainEntranceSunset,
+    width: 1600,
+    height: 1065,
     title: '100-Foot Grand Entrance — Sunset View',
     subtitle:
-      'Actual project render featuring classical fluted pillars, central TRIIVANTA GOLD totem, paved arrival roundabout, guardhouse, and royal palm backdrop.',
+      'Artistic architectural render featuring classical fluted pillars, central TRIIVANTA GOLD totem, paved arrival roundabout, guardhouse, and royal palm backdrop.',
     alt: 'TRIIVANTA GOLD actual sunset render of the 100-foot grand entrance with sculpted classical pillars, TRIIVANTA GOLD monolith totem, security guardhouse, roundabout, and palm trees',
   },
   {
     src: PROJECT_RENDERS.mainRoadDay,
+    width: 1440,
+    height: 810,
     title: '60 Ft. Main Boulevard — Day View',
     subtitle:
       'Divided palm-lined main avenue with central floral median, twin-arm LED street lighting, paver footpaths, and demarcated residential plots.',
@@ -39,6 +43,8 @@ const GALLERY_ITEMS: LightboxRenderItem[] = [
   },
   {
     src: PROJECT_RENDERS.kidsPlayZone,
+    width: 1440,
+    height: 810,
     title: 'Kids Play Zone & Central Park Lawn',
     subtitle:
       'Dedicated fenced play arena with soft rubberized flooring, swings, slides, climbing frame, sandpit, and open central lawn views.',
@@ -46,6 +52,8 @@ const GALLERY_ITEMS: LightboxRenderItem[] = [
   },
   {
     src: PROJECT_RENDERS.seniorCitizenSitouts,
+    width: 1440,
+    height: 810,
     title: 'Senior Citizen Sit-outs & Wellness Court',
     subtitle:
       'Shaded cobblestone seating plaza lined with ornate benches, flowering planters, pergolas, and calm palm-shaded lawns.',
@@ -143,7 +151,7 @@ export const GrandEntranceSpotlight: React.FC<GrandEntranceSpotlightProps> = ({
                   100 Ft. Grand Entrance · Classical Pillars, Roundabout &amp; Palms
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E9CD88]">
-                  Actual Project Render · Sunset View
+                  Artistic Architectural Render · Sunset View
                 </span>
               </div>
             </div>

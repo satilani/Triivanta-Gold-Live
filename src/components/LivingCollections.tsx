@@ -355,6 +355,7 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
         {/* Expandable Full 38-Plot Ledger (Always Mounted in Semantic HTML for SEO & AEO Crawlers) */}
         <div
           id="plot-schedule-panel"
+          inert={!isExpanded}
           className={
             isExpanded ? 'mt-10 pt-8 border-t border-[#C59F50]/35 space-y-6' : 'sr-only'
           }
@@ -367,7 +368,7 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
                   type="button"
                   key={opt.id}
                   onClick={() => setFilter(opt.id)}
-                  className={`px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap border ${
+                  className={`min-h-[44px] px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap border ${
                     filter === opt.id
                       ? 'bg-[#190F0B] text-[#FAF5EA] border-[#190F0B]'
                       : 'bg-[#FFFDF8] text-[#3B2D25] border-[#C59F50]/30 hover:border-[#7A5612] hover:text-[#1A120E]'
@@ -387,7 +388,7 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search Plot, Facing, Type, Sq.Ft..."
-                  className="w-full pl-9 pr-3 py-2 text-xs bg-[#FFFDF8] border border-[#C59F50]/40 text-[#1A120E] placeholder-[#6B5A4E] focus:border-[#7A5612] focus:outline-none"
+                  className="w-full min-h-[44px] pl-9 pr-3 py-2 text-xs bg-[#FFFDF8] border border-[#C59F50]/40 text-[#1A120E] placeholder-[#6B5A4E] focus:border-[#7A5612] focus:outline-none"
                 />
               </div>
 
@@ -396,7 +397,7 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
                 <button
                   type="button"
                   onClick={() => setUnit('sqft')}
-                  className={`px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[44px] min-w-[56px] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     unit === 'sqft'
                       ? 'bg-[#190F0B] text-[#FAF5EA]'
                       : 'text-[#3B2D25] hover:text-[#1A120E]'
@@ -407,7 +408,7 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
                 <button
                   type="button"
                   onClick={() => setUnit('sqm')}
-                  className={`px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[44px] min-w-[56px] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     unit === 'sqm'
                       ? 'bg-[#190F0B] text-[#FAF5EA]'
                       : 'text-[#3B2D25] hover:text-[#1A120E]'
@@ -515,7 +516,7 @@ export const LivingCollections: React.FC<LivingCollectionsProps> = ({ onSelectOp
               <button
                 type="button"
                 onClick={() => setIsExpanded(false)}
-                className="font-semibold text-[#1A120E] hover:text-[#7A5612] inline-flex items-center gap-1 cursor-pointer"
+                className="min-h-[44px] py-2 -my-2 font-semibold text-[#1A120E] hover:text-[#7A5612] inline-flex items-center gap-1 cursor-pointer"
               >
                 <span>Collapse Plot Schedule</span>
                 <ChevronUp className="w-3.5 h-3.5" />

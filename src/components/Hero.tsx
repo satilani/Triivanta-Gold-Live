@@ -85,11 +85,11 @@ export const Hero: React.FC<HeroProps> = ({
                 <span aria-hidden="true" className="text-[#C59F50]/60">
                   ·
                 </span>
-                <span className="text-[#FAF5EA]/95 text-[9px] leading-[13px] w-[290px] pt-[10px]">{RERA_DETAILS.shortLocation}</span>
+                <span className="text-[#FAF5EA]/95 text-[10px] sm:text-[10.5px] leading-[1.4]">{RERA_DETAILS.shortLocation}</span>
               </div>
 
               {/* Refined Cormorant Garamond Cover Wordmark & Italic Tagline */}
-              <h1 className="font-display font-bold text-[36px] text-[#FAF5EA] tracking-[0.13em] sm:tracking-[0.18em] leading-[1.06] text-balance max-w-3xl">
+              <h1 className="font-display font-bold text-[36px] sm:text-[44px] lg:text-[52px] text-[#FAF5EA] tracking-[0.13em] sm:tracking-[0.18em] leading-[1.06] text-balance max-w-3xl">
                 TRIIVANTA <span className="text-[#E9CD88]">GOLD</span>
                 <span className="mt-2 flex items-center gap-3.5 font-editorial text-[17px] sm:text-[20px] lg:text-[21px] font-normal tracking-[0.04em] text-[#FAF5EA]/95 leading-[1.2]">
                   <span aria-hidden="true" className="hidden sm:inline-block w-8 h-px bg-[#C59F50]" />
@@ -98,7 +98,7 @@ export const Hero: React.FC<HeroProps> = ({
                 </span>
               </h1>
 
-              <p className="mt-4 text-[#F6EFE2] text-[10px] leading-[17px] max-w-lg font-normal">
+              <p className="mt-4 text-[#F6EFE2] text-[12px] sm:text-[13.5px] leading-[1.7] max-w-lg font-normal">
                 A 45-acre gated township vision on Sultanpur Road, opening Phase 1 with{' '}
                 <span className="text-white font-semibold">38 private freehold plots</span>—welcoming
                 you through a landmark{' '}

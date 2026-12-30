@@ -10,17 +10,17 @@ export const MasterPlanExplorer: React.FC = () => {
       index: '01',
       title: 'Layout & Road Spine',
       image: PROJECT_RENDERS.mainRoadDay,
-      badge: 'Actual Project Render',
+      badge: 'Artistic Architectural Render',
       alt: 'Actual day render of TRIIVANTA GOLD divided 18-meter main avenue lined with royal palms, central floral median, LED street lamps, and demarcated plots',
       summary:
-        'Structured placement of all 38 residential plots (Plots 01–36, A-1 & A-2) along a divided, palm-lined 18m main entrance spine directly off Sultanpur Road, 9m internal sector roads, and a 934.86 Sq.Mt. amenities pocket (CP).',
+        'Structured placement of all 38 freehold plots (36 residential plots 01–36 + 2 semi-commercial plots A-1 & A-2) along a divided, palm-lined 18m main entrance spine directly off Sultanpur Road, 9m internal sector roads, and a 934.86 Sq.Mt. amenities pocket (CP).',
     },
     {
       id: 'greens' as const,
       index: '02',
       title: 'Parks & Open Greens',
       image: PROJECT_RENDERS.kidsPlayZone,
-      badge: 'Actual Project Render',
+      badge: 'Artistic Architectural Render',
       alt: 'Actual render of TRIIVANTA GOLD fenced Kids Play Zone and landscaped central park lawn',
       summary:
         '15.00% of the net layout (2,807.59 Sq.Mt.) dedicated to two landscaped parks—a 2,716.19 Sq.Mt. central park with kids play zone and senior citizen sit-outs plus a 91.40 Sq.Mt. pocket park—framed by evergreen avenue trees.',

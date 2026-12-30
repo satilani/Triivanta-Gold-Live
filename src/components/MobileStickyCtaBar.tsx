@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { CalendarCheck, FileText, MessageCircle } from 'lucide-react';
 import { RERA_DETAILS } from '../data/rera';
+import { captureAttribution, formatAttributionLine } from '../utils/attribution';
 
 interface MobileStickyCtaBarProps {
   onOpenVipModal: () => void;
@@ -11,8 +12,15 @@ export const MobileStickyCtaBar: React.FC<MobileStickyCtaBarProps> = ({
   onOpenVipModal,
   onOpenBrochureModal,
 }) => {
+  const [attributionLine, setAttributionLine] = useState('');
+
+  useEffect(() => {
+    captureAttribution();
+    setAttributionLine(formatAttributionLine());
+  }, []);
+
   const whatsappHref = `${RERA_DETAILS.whatsappBaseUrl}?text=${encodeURIComponent(
-    'Hello TRIIVANTA GOLD, I would like details and to book a site visit.'
+    `Hello TRIIVANTA GOLD, I would like details and to book a site visit.${attributionLine}`
   )}`;
 
   return (

@@ -182,7 +182,7 @@ export const ConnectivitySection: React.FC = () => {
                   href={RERA_DETAILS.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#E6C67E] hover:text-[#F2D99B] inline-flex items-center gap-1 underline underline-offset-4"
+                  className="min-h-[44px] py-2 -my-2 font-semibold text-[#E6C67E] hover:text-[#F2D99B] inline-flex items-center gap-1 underline underline-offset-4"
                 >
                   <span>Get Directions</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -207,7 +207,7 @@ export const ConnectivitySection: React.FC = () => {
                     type="button"
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id as LandmarkCategory)}
-                    className={`px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer border ${
+                    className={`min-h-[44px] px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer border ${
                       activeTab === tab.id
                         ? 'bg-[#E6C67E] text-[#190F0B] border-[#E6C67E]'
                         : 'bg-[#1F140F] border-[#C59F50]/35 text-[#EFE7D8] hover:border-[#E6C67E] hover:text-[#FAF5EA]'
@@ -371,7 +371,7 @@ export const ConnectivitySection: React.FC = () => {
               href={RERA_DETAILS.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3 px-5 text-[10.5px] uppercase tracking-[0.18em] font-semibold text-[#190F0B] bg-gradient-to-r from-[#E6C67E] via-[#F2D99B] to-[#D4AF5A] hover:brightness-105 inline-flex items-center justify-center gap-2 transition-all"
+              className="w-full min-h-[44px] py-3 px-5 text-[10.5px] uppercase tracking-[0.18em] font-semibold text-[#190F0B] bg-gradient-to-r from-[#E6C67E] via-[#F2D99B] to-[#D4AF5A] hover:brightness-105 inline-flex items-center justify-center gap-2 transition-all"
             >
               <MapPin className="w-3.5 h-3.5 text-[#190F0B]" />
               <span>Open in Google Maps</span>

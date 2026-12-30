@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   X,
   Download,
@@ -12,6 +12,7 @@ import { RERA_DETAILS, AREA_STATEMENT } from '../data/rera';
 import { TriivantaMonogram } from './TriivantaMonogram';
 import { formatAttributionLine } from '../utils/attribution';
 import { formatIndianPhone, normalizeIndianPhone } from '../utils/validation';
+import { submitLeadToEndpoint } from '../utils/leadCapture';
 
 export interface BrochureLead {
   fullName: string;
@@ -45,14 +46,22 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [errorField, setErrorField] = useState<'name' | 'phone' | null>(null);
   const [justUnlocked, setJustUnlocked] = useState(false);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      previousFocusRef.current?.focus?.();
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -93,6 +102,13 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
     };
 
     onUnlockBrochure(lead);
+    submitLeadToEndpoint({
+      source: 'brochure-modal',
+      fullName: lead.fullName,
+      phone: lead.phone,
+      plotInterest: lead.plotInterest,
+      email: lead.email,
+    });
     setJustUnlocked(true);
     triggerDownload();
   };
@@ -135,6 +151,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
           </div>
 
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#DED0B6] hover:text-[#FAF5EA] hover:bg-white/10 transition-colors cursor-pointer"
