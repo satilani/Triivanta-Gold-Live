@@ -93,7 +93,7 @@ export const InvestorFaqSection: React.FC<InvestorFaqSectionProps> = ({
               className="px-5 py-3 text-[10.5px] uppercase tracking-[0.18em] font-semibold text-[#1A120E] bg-[#FFFDF8] border border-[#C59F50]/60 hover:border-[#7A5612] inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5 text-[#7A5612]" />
-              <span>Project Dossier</span>
+              <span>Brochure</span>
             </button>
             <button
               type="button"

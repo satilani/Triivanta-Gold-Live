@@ -4,6 +4,8 @@ import { VipPassDetails, VipRegistrationData } from '../types';
 import { RERA_DETAILS } from '../data/rera';
 
 import { BrochureLead } from './BrochureModal';
+import { formatAttributionLine } from '../utils/attribution';
+import { formatIndianPhone, normalizeIndianPhone } from '../utils/validation';
 
 interface VipRegistrationProps {
   preselectedPlot?: string;
@@ -36,20 +38,28 @@ export const VipRegistration: React.FC<VipRegistrationProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [passDetails, setPassDetails] = useState<VipPassDetails | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [errorField, setErrorField] = useState<'name' | 'phone' | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+    setErrorField(null);
 
-    if (!formData.fullName.trim() || formData.fullName.trim().length < 2) {
+    const trimmedName = formData.fullName.trim();
+    const normalizedPhone = normalizeIndianPhone(formData.phone);
+
+    if (trimmedName.length < 2) {
+      setErrorField('name');
       setErrorMsg('Please enter your full name.');
       return;
     }
-    if (!formData.phone.trim() || formData.phone.replace(/\D/g, '').length < 8) {
-      setErrorMsg('Please enter a valid 10-digit phone or WhatsApp number.');
+    if (!normalizedPhone) {
+      setErrorField('phone');
+      setErrorMsg('Please enter a valid 10-digit Indian mobile or WhatsApp number.');
       return;
     }
 
+    const formattedPhone = formatIndianPhone(normalizedPhone);
     setIsSubmitting(true);
 
     setTimeout(() => {
@@ -63,8 +73,8 @@ export const VipRegistration: React.FC<VipRegistrationProps> = ({
 
       const newPass: VipPassDetails = {
         tokenId: generatedId,
-        fullName: formData.fullName.trim(),
-        phone: formData.phone.trim(),
+        fullName: trimmedName,
+        phone: formattedPhone,
         configuration: formData.notes?.trim()
           ? formData.notes.trim()
           : configLabels[formData.preferredConfiguration],
@@ -195,6 +205,10 @@ export const VipRegistration: React.FC<VipRegistrationProps> = ({
                     <div className="w-16 h-16 bg-white border border-[#C59F50]/50 p-1 shrink-0">
                       <img
                         src={RERA_DETAILS.qrImagePath}
+                        width={326}
+                        height={326}
+                        loading="lazy"
+                        decoding="async"
                         alt={`U.P. RERA QR Code ${RERA_DETAILS.regNumber}`}
                         className="w-full h-full object-contain"
                         referrerPolicy="no-referrer"
@@ -249,11 +263,11 @@ export const VipRegistration: React.FC<VipRegistrationProps> = ({
                       href={`${RERA_DETAILS.whatsappBaseUrl}?text=${encodeURIComponent(
                         `Hello TRIIVANTA GOLD, I just booked a site visit.\nRef: ${passDetails.tokenId}\nName: ${passDetails.fullName}\nPhone: ${passDetails.phone}\nPlot Preference: ${passDetails.configuration}${
                           visitDate ? `\nPreferred Date: ${visitDate}` : ''
-                        }`
+                        }${formatAttributionLine()}`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2.5 text-xs font-semibold text-[#190F0B] bg-gradient-to-r from-[#E6C67E] via-[#F2D99B] to-[#D4AF5A] hover:brightness-105 inline-flex items-center gap-1.5"
+                      className="min-h-[44px] px-4 py-2.5 text-xs font-semibold text-[#190F0B] bg-gradient-to-r from-[#E6C67E] via-[#F2D99B] to-[#D4AF5A] hover:brightness-105 inline-flex items-center gap-1.5"
                     >
                       <MessageCircle className="w-3.5 h-3.5 text-[#190F0B]" />
                       <span>Send on WhatsApp</span>
@@ -261,10 +275,10 @@ export const VipRegistration: React.FC<VipRegistrationProps> = ({
                     <button
                       type="button"
                       onClick={onOpenBrochureModal}
-                      className="px-4 py-2.5 text-xs font-semibold text-[#FAF5EA] bg-[#190F0B] hover:bg-[#2B1B14] border border-[#C59F50]/50 inline-flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-[44px] px-4 py-2.5 text-xs font-semibold text-[#FAF5EA] bg-[#190F0B] hover:bg-[#2B1B14] border border-[#C59F50]/50 inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5 text-[#E6C67E]" />
-                      <span>Download Project Dossier</span>
+                      <span>Download Brochure</span>
                     </button>
                   </div>
                   <button
@@ -294,12 +308,16 @@ export const VipRegistration: React.FC<VipRegistrationProps> = ({
                 </div>
 
                 {errorMsg && (
-                  <div className="mb-5 p-3.5 bg-red-50 border border-red-200 text-red-800 text-xs">
+                  <div
+                    id="vip-form-error"
+                    role="alert"
+                    className="mb-5 p-3.5 bg-red-50 border border-red-200 text-red-800 text-xs"
+                  >
                     {errorMsg}
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label
@@ -313,10 +331,18 @@ export const VipRegistration: React.FC<VipRegistrationProps> = ({
                         type="text"
                         required
                         autoComplete="name"
+                        aria-invalid={errorField === 'name'}
+                        aria-describedby={errorField === 'name' ? 'vip-form-error' : undefined}
                         value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                        onChange={(e) => {
+                          setFormData({ ...formData, fullName: e.target.value });
+                          if (errorField === 'name') {
+                            setErrorField(null);
+                            setErrorMsg(null);
+                          }
+                        }}
                         placeholder="e.g. Rajesh Verma"
-                        className="w-full px-3.5 py-3 bg-[#FAF6EE] border border-[#C59F50]/45 text-[#1A120E] placeholder-[#6B5A4E] text-sm focus:border-[#7A5612] focus:bg-white focus:outline-none transition-colors"
+                        className="w-full min-h-[44px] px-3.5 py-3 bg-[#FAF6EE] border border-[#C59F50]/45 text-[#1A120E] placeholder-[#6B5A4E] text-sm focus:border-[#7A5612] focus:bg-white focus:outline-none transition-colors"
                       />
                     </div>
 
@@ -330,12 +356,21 @@ export const VipRegistration: React.FC<VipRegistrationProps> = ({
                       <input
                         id="lead-phone"
                         type="tel"
+                        inputMode="tel"
                         required
                         autoComplete="tel"
+                        aria-invalid={errorField === 'phone'}
+                        aria-describedby={errorField === 'phone' ? 'vip-form-error' : undefined}
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        onChange={(e) => {
+                          setFormData({ ...formData, phone: e.target.value });
+                          if (errorField === 'phone') {
+                            setErrorField(null);
+                            setErrorMsg(null);
+                          }
+                        }}
                         placeholder="+91 98765 43210"
-                        className="w-full px-3.5 py-3 bg-[#FAF6EE] border border-[#C59F50]/45 text-[#1A120E] placeholder-[#6B5A4E] text-sm focus:border-[#7A5612] focus:bg-white focus:outline-none transition-colors"
+                        className="w-full min-h-[44px] px-3.5 py-3 bg-[#FAF6EE] border border-[#C59F50]/45 text-[#1A120E] placeholder-[#6B5A4E] text-sm focus:border-[#7A5612] focus:bg-white focus:outline-none transition-colors"
                       />
                     </div>
                   </div>

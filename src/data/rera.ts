@@ -33,7 +33,7 @@ export const RERA_DETAILS = {
   fullProjectAddress:
     'Vill. - Nizampur, Gosainganj, Tehsil Mohanlalganj, Lucknow, Uttar Pradesh',
   registrationDate: '17-11-2026',
-  launchDate: '17/11/2026',
+  launchDate: '17-11-2026',
   proposedCompletionDate: '26-08-2029',
   validityPeriod: '2 Years 9 Months 21 Days (17-11-2026 to 26-08-2029)',
   collectionAccount: {
@@ -58,22 +58,21 @@ export const RERA_DETAILS = {
   websiteDisplay: 'www.triivantagold.com',
   websiteUrl: 'https://www.triivantagold.com',
   qrImagePath: `${BASE_URL}assets/rera-qr.png`,
-  certificatePdfPath: `${BASE_URL}assets/aistudio/Triivanta_Gold_RERA_Certificate_390a9448.pdf`,
   brochurePdfPath: `${BASE_URL}assets/aistudio/TRIIVANTA_GOLD___Official_20-Page_Brochure-1_compressed__1__d4a653bf.pdf`,
-  logoPath: `${BASE_URL}assets/aistudio/Triivanta_Gold_Logo_94552d55.png`,
+  logoPath: `${BASE_URL}assets/triivanta-monogram.webp`,
   coordinates: '26°47\'31.6"N, 81°07\'57.3"E',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=26.792111,81.132583',
   mapsEmbedUrl: 'https://maps.google.com/maps?q=26.792111,81.132583&z=14&output=embed',
-  routeMapImagePath: `${BASE_URL}assets/aistudio/image_d13ac666.png`,
-  specificationsImagePath: `${BASE_URL}assets/aistudio/image_1299d13a.png`,
+  routeMapImagePath: `${BASE_URL}assets/route-map.webp`,
 } as const;
 
 export const PROJECT_RENDERS = {
-  mainEntranceSunset: `${BASE_URL}assets/aistudio/Main_Entrance_Sunset_View_94296c8c.png`,
-  mainRoadDay: `${BASE_URL}assets/aistudio/Main_Road_Day_View_ed9a6db7.png`,
-  kidsPlayZone: `${BASE_URL}assets/aistudio/Kids_Play_Zone_8bdb5d2b.png`,
-  seniorCitizenSitouts: `${BASE_URL}assets/aistudio/Senioe_Citizen_Sit-outs_76cfca36.png`,
-  utilityCorridorSchematic: `${BASE_URL}assets/aistudio/image_1ecc4a5e.png`,
+  mainEntranceSunset: `${BASE_URL}assets/main-entrance-sunset-1600.webp`,
+  mainEntranceSunsetMobile: `${BASE_URL}assets/main-entrance-sunset-900.webp`,
+  mainRoadDay: `${BASE_URL}assets/main-road-day.webp`,
+  kidsPlayZone: `${BASE_URL}assets/kids-play-zone.webp`,
+  seniorCitizenSitouts: `${BASE_URL}assets/senior-citizen-sitouts.webp`,
+  utilityCorridorSchematic: `${BASE_URL}assets/utility-corridor-schematic.webp`,
 } as const;
 
 export const TOWNSHIP_VISION = {

@@ -16,6 +16,7 @@ import { DisclaimerModal } from './components/DisclaimerModal';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { QuickContactFab } from './components/QuickContactFab';
 import { Footer } from './components/Footer';
+import { captureAttribution } from './utils/attribution';
 
 const BROCHURE_LEAD_STORAGE_KEY = 'tg_brochure_lead_v1';
 
@@ -26,6 +27,7 @@ export default function App() {
   const [unlockedLead, setUnlockedLead] = useState<BrochureLead | null>(null);
 
   useEffect(() => {
+    captureAttribution();
     try {
       const raw = window.localStorage.getItem(BROCHURE_LEAD_STORAGE_KEY);
       if (raw) {
@@ -126,7 +128,7 @@ export default function App() {
         onOpenBrochureModal={() => setIsBrochureOpen(true)}
       />
 
-      {/* Lead-Gated Official 20-Page Brochure & Project Dossier Modal */}
+      {/* Lead-Gated Brochure Modal */}
       <BrochureModal
         isOpen={isBrochureOpen}
         onClose={() => setIsBrochureOpen(false)}

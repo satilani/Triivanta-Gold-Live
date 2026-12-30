@@ -107,6 +107,10 @@ export const MasterPlanExplorer: React.FC = () => {
             <div className="relative flex-1 min-h-[320px] sm:min-h-[410px] bg-[#160D09] overflow-hidden flex items-center justify-center">
               <img
                 src={currentLayer.image}
+                width={activeLayer === 'utilities' ? 1346 : 1440}
+                height={activeLayer === 'utilities' ? 745 : 810}
+                loading="lazy"
+                decoding="async"
                 alt={currentLayer.alt}
                 className={`w-full h-full transition-opacity duration-300 ${
                   activeLayer === 'utilities'
@@ -128,7 +132,7 @@ export const MasterPlanExplorer: React.FC = () => {
                 <span className="font-display font-medium text-[15px] sm:text-[17px] tracking-[0.07em] uppercase">
                   {currentLayer.index}. {currentLayer.title}
                 </span>
-                <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#F2D99B] border border-[#C59F50]/60 bg-[#140B08]/60 px-2.5 py-1 backdrop-blur-sm">
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#F2D99B] border border-[#C59F50]/60 bg-[#140B08]/60 px-2.5 py-1 backdrop-blur-sm">
                   {currentLayer.badge}
                 </span>
               </div>

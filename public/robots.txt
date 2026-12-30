@@ -26,4 +26,4 @@ Allow: /
 User-agent: WhatsApp
 Allow: /
 
-Sitemap: https://triivantagold.com/sitemap.xml
+Sitemap: https://www.triivantagold.com/sitemap.xml

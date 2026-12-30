@@ -57,6 +57,10 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="absolute inset-0 z-0">
           <img
             src={PROJECT_RENDERS.mainEntranceSunset}
+            srcSet={`${PROJECT_RENDERS.mainEntranceSunsetMobile} 900w, ${PROJECT_RENDERS.mainEntranceSunset} 1600w`}
+            sizes="100vw"
+            width={1600}
+            height={1065}
             alt="Actual sunset render of TRIIVANTA GOLD 100-foot grand entrance with sculpted pillars, TRIIVANTA GOLD totem, paved arrival roundabout, guardhouse, and royal palm trees on Sultanpur Road, Lucknow"
             fetchPriority="high"
             decoding="sync"
@@ -75,17 +79,17 @@ export const Hero: React.FC<HeroProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
             <div className="lg:col-span-8">
               {/* Quiet Crest + Metadata Line */}
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[9.5px] leading-[1.4] sm:text-[10.5px] tracking-[0.24em] uppercase text-[#F2D99B] font-medium mb-3">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] leading-[1.4] sm:text-[10.5px] tracking-[0.24em] uppercase text-[#F2D99B] font-medium mb-3">
                 <TriivantaMonogram className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 mr-1" variant="gold" />
                 <span>An Address Built to Endure</span>
                 <span aria-hidden="true" className="text-[#C59F50]/60">
                   ·
                 </span>
-                <span className="text-[#FAF5EA]/95">{RERA_DETAILS.shortLocation}</span>
+                <span className="text-[#FAF5EA]/95 text-[9px] leading-[13px] w-[290px] pt-[10px]">{RERA_DETAILS.shortLocation}</span>
               </div>
 
               {/* Refined Cormorant Garamond Cover Wordmark & Italic Tagline */}
-              <h1 className="font-display font-medium text-[34px] sm:text-[44px] lg:text-[52px] text-[#FAF5EA] tracking-[0.13em] sm:tracking-[0.18em] leading-[1.06] text-balance max-w-3xl">
+              <h1 className="font-display font-bold text-[36px] text-[#FAF5EA] tracking-[0.13em] sm:tracking-[0.18em] leading-[1.06] text-balance max-w-3xl">
                 TRIIVANTA <span className="text-[#E9CD88]">GOLD</span>
                 <span className="mt-2 flex items-center gap-3.5 font-editorial text-[17px] sm:text-[20px] lg:text-[21px] font-normal tracking-[0.04em] text-[#FAF5EA]/95 leading-[1.2]">
                   <span aria-hidden="true" className="hidden sm:inline-block w-8 h-px bg-[#C59F50]" />
@@ -94,7 +98,7 @@ export const Hero: React.FC<HeroProps> = ({
                 </span>
               </h1>
 
-              <p className="mt-4 text-[#F6EFE2] text-[11px] leading-[22px] max-w-lg font-normal">
+              <p className="mt-4 text-[#F6EFE2] text-[10px] leading-[17px] max-w-lg font-normal">
                 A 45-acre gated township vision on Sultanpur Road, opening Phase 1 with{' '}
                 <span className="text-white font-semibold">38 private freehold plots</span>—welcoming
                 you through a landmark{' '}
@@ -125,11 +129,14 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
 
             {/* Right U.P. RERA Verification Plate (Matching Brochure Cover) */}
-            <div className="lg:col-span-4 lg:justify-self-end w-full max-w-[285px]">
-              <div className="w-[285px] max-w-full h-[95px] text-[12px] bg-[#FAF6EE] border-2 border-[#D4AF5A] rounded-sm p-[5px] flex items-center gap-2.5 shadow-[0_16px_42px_rgba(0,0,0,0.68)]">
+            <div className="lg:col-span-4 lg:justify-self-end w-full max-w-[310px]">
+              <div className="w-full min-h-[95px] text-[12px] bg-[#FAF6EE] border-2 border-[#D4AF5A] rounded-sm p-[6px] flex items-center gap-2.5 shadow-[0_16px_42px_rgba(0,0,0,0.68)]">
                 <div className="w-[76px] h-[76px] bg-white border border-[#C59F50]/80 p-1 shrink-0 flex items-center justify-center shadow-sm">
                   <img
                     src={RERA_DETAILS.qrImagePath}
+                    width={326}
+                    height={326}
+                    decoding="async"
                     alt={`Official U.P. RERA QR Code ${RERA_DETAILS.regNumber}`}
                     className="w-full h-full object-contain"
                     referrerPolicy="no-referrer"
@@ -138,9 +145,9 @@ export const Hero: React.FC<HeroProps> = ({
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5 uppercase tracking-[0.1em] font-bold text-[#140B07]">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#7A5612] shrink-0" />
-                    <span className="text-[10px]">UP-RERA Reg. No.</span>
+                    <span className="text-[10px] whitespace-nowrap">UP-RERA Reg. No.</span>
                   </div>
-                  <div className="mt-0.5 font-mono text-[11px] font-bold text-[#140B07] tabular-nums break-all leading-snug">
+                  <div className="mt-0.5 font-mono text-[10.5px] sm:text-[11px] font-bold text-[#140B07] tabular-nums whitespace-nowrap leading-snug">
                     {RERA_DETAILS.regNumber}
                   </div>
                   <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">

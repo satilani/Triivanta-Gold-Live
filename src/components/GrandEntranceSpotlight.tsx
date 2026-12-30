@@ -122,6 +122,12 @@ export const GrandEntranceSpotlight: React.FC<GrandEntranceSpotlightProps> = ({
                 <div className="aspect-[16/10] w-full overflow-hidden">
                   <img
                     src={PROJECT_RENDERS.mainEntranceSunset}
+                    srcSet={`${PROJECT_RENDERS.mainEntranceSunsetMobile} 900w, ${PROJECT_RENDERS.mainEntranceSunset} 1600w`}
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    width={1600}
+                    height={1065}
+                    loading="lazy"
+                    decoding="async"
                     alt="TRIIVANTA GOLD actual sunset render of the 100-foot grand entrance with sculpted classical pillars, TRIIVANTA GOLD monolith totem, security guardhouse, roundabout, and royal palm trees"
                     className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-700"
                     referrerPolicy="no-referrer"

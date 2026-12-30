@@ -46,7 +46,7 @@ export const Footer: React.FC<FooterProps> = ({
               <span className="font-display font-medium tracking-[0.2em] text-[22px] text-[#FAF5EA] block leading-none">
                 TRIIVANTA <span className="text-[#E6C67E]">GOLD</span>
               </span>
-              <span className="font-editorial italic text-[15px] tracking-[0.04em] text-[#C59F50] mt-1 block">
+              <span className="font-editorial italic text-[15px] tracking-[0.04em] text-[#E6C67E] mt-1 block">
                 Where Luxury Meets Land
               </span>
             </div>
@@ -62,7 +62,7 @@ export const Footer: React.FC<FooterProps> = ({
             <button
               type="button"
               onClick={onOpenVipModal}
-              className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#E6C67E] hover:text-[#F2D99B] underline underline-offset-4 cursor-pointer"
+              className="min-h-[44px] py-2 -my-2 inline-flex items-center text-[11px] uppercase tracking-[0.18em] font-semibold text-[#E6C67E] hover:text-[#F2D99B] underline underline-offset-4 cursor-pointer"
             >
               Schedule Site Visit →
             </button>
@@ -71,9 +71,9 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Navigation Col (2 cols) */}
         <div className="lg:col-span-2">
-          <h4 className="text-[#E6C67E] font-semibold uppercase tracking-[0.2em] text-[10px] mb-4">
+          <h3 className="text-[#E6C67E] font-semibold uppercase tracking-[0.2em] text-[10px] mb-4">
             Explore
-          </h4>
+          </h3>
           <ul className="space-y-2.5 text-[#EFE7D8]">
             <li>
               <a href="#philosophy" className="hover:text-[#E6C67E] transition-colors">
@@ -110,9 +110,9 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Promoter & Site Address Col (3 cols) */}
         <div className="lg:col-span-3">
-          <h4 className="text-[#E6C67E] font-semibold uppercase tracking-[0.2em] text-[10px] mb-4">
+          <h3 className="text-[#E6C67E] font-semibold uppercase tracking-[0.2em] text-[10px] mb-4">
             Promoter &amp; Investor Desk
-          </h4>
+          </h3>
           <ul className="space-y-3 text-[#EFE7D8]">
             <li className="flex items-start gap-2.5">
               <Building2 className="w-4 h-4 text-[#E6C67E] shrink-0 mt-0.5" />
@@ -159,14 +159,18 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Statutory RERA Compliance Col (4 cols) */}
         <div className="lg:col-span-4">
-          <h4 className="text-[#E6C67E] font-semibold uppercase tracking-[0.2em] text-[10px] mb-4 flex items-center gap-2">
+          <h3 className="text-[#E6C67E] font-semibold uppercase tracking-[0.2em] text-[10px] mb-4 flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[#E6C67E]" />
             <span>U.P. RERA Disclosures</span>
-          </h4>
+          </h3>
           <div className="p-4 bg-[#120A07]/75 border border-[#C59F50]/40 flex items-start gap-4">
             <div className="w-20 h-20 bg-white border border-[#C59F50]/60 p-1 shrink-0">
               <img
                 src={RERA_DETAILS.qrImagePath}
+                width={326}
+                height={326}
+                loading="lazy"
+                decoding="async"
                 alt={`Official U.P. RERA QR Code ${RERA_DETAILS.regNumber}`}
                 className="w-full h-full object-contain"
                 referrerPolicy="no-referrer"
@@ -186,12 +190,12 @@ export const Footer: React.FC<FooterProps> = ({
                 Approved From:{' '}
                 <span className="text-[#FAF5EA] font-medium">Zila Panchayat Lucknow &amp; UPRERA</span>
               </div>
-              <div className="flex flex-wrap items-center gap-3 pt-1 text-[10px]">
+              <div className="flex flex-wrap items-center gap-3 pt-1 text-[10.5px]">
                 <a
                   href={RERA_DETAILS.authorityUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#E6C67E] hover:text-[#F2D99B] inline-flex items-center gap-1 font-semibold"
+                  className="min-h-[44px] py-2 -my-2 text-[#E6C67E] hover:text-[#F2D99B] inline-flex items-center gap-1 font-semibold"
                 >
                   <span>{RERA_DETAILS.authorityDisplayUrl}</span>
                   <ExternalLink className="w-3 h-3" />
@@ -203,10 +207,10 @@ export const Footer: React.FC<FooterProps> = ({
           <button
             type="button"
             onClick={onOpenBrochureModal}
-            className="mt-3 w-full py-2.5 px-4 text-[10px] uppercase tracking-[0.18em] font-semibold text-[#190F0B] bg-gradient-to-r from-[#E6C67E] via-[#F2D99B] to-[#D4AF5A] hover:brightness-105 inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+            className="mt-3 w-full min-h-[44px] py-2.5 px-4 text-[10.5px] uppercase tracking-[0.18em] font-semibold text-[#190F0B] bg-gradient-to-r from-[#E6C67E] via-[#F2D99B] to-[#D4AF5A] hover:brightness-105 inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
           >
             <BookOpen className="w-3.5 h-3.5 text-[#190F0B]" />
-            <span className="text-[9px]">Download Brochure</span>
+            <span>Download Brochure</span>
           </button>
 
           <p className="mt-3 text-[11px] text-[#C8B99D] leading-relaxed">
@@ -275,11 +279,11 @@ export const Footer: React.FC<FooterProps> = ({
             <strong className="text-[#1A120E]">{RERA_DETAILS.promoterName}</strong> · TRIIVANTA
             GOLD. All rights reserved.
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
             <button
               type="button"
               onClick={onOpenBrochureModal}
-              className="hover:text-[#7A5612] font-medium transition-colors cursor-pointer"
+              className="min-h-[44px] py-2 -my-1 inline-flex items-center hover:text-[#7A5612] font-medium transition-colors cursor-pointer"
             >
               Brochure
             </button>
@@ -287,14 +291,14 @@ export const Footer: React.FC<FooterProps> = ({
               href={RERA_DETAILS.authorityUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#7A5612] font-medium transition-colors"
+              className="min-h-[44px] py-2 -my-1 inline-flex items-center hover:text-[#7A5612] font-medium transition-colors"
             >
               U.P. RERA Portal
             </a>
             <button
               type="button"
               onClick={onOpenDisclaimer}
-              className="hover:text-[#7A5612] font-medium transition-colors cursor-pointer"
+              className="min-h-[44px] py-2 -my-1 inline-flex items-center hover:text-[#7A5612] font-medium transition-colors cursor-pointer"
             >
               Privacy &amp; Disclaimer
             </button>

@@ -329,6 +329,10 @@ export const ConnectivitySection: React.FC = () => {
           <div className="lg:col-span-8 bg-[#F6EFE2] border border-[#C59F50]/45 overflow-hidden flex items-center justify-center">
             <img
               src={RERA_DETAILS.routeMapImagePath}
+              width={1600}
+              height={952}
+              loading="lazy"
+              decoding="async"
               alt="TRIIVANTA GOLD Lucknow Transit Corridor and Site Route Map showing connectivity from Sultanpur Road, Purvanchal Expressway, Kisan Path, Shaheed Path, Gomti Nagar, Hazratganj, Charbagh Railway Station, and CCS International Airport"
               className="w-full h-full object-contain block"
               referrerPolicy="no-referrer"

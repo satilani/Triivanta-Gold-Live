@@ -25,7 +25,7 @@ export const MobileStickyCtaBar: React.FC<MobileStickyCtaBarProps> = ({
         <button
           type="button"
           onClick={onOpenBrochureModal}
-          className="py-2.5 px-2 text-[9.5px] uppercase tracking-[0.12em] font-semibold text-[#FAF5EA] bg-[#241610] hover:bg-[#311F17] border border-[#C59F50]/50 inline-flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer"
+          className="min-h-[44px] py-2.5 px-2 text-[10px] uppercase tracking-[0.1em] font-semibold text-[#FAF5EA] bg-[#241610] hover:bg-[#311F17] border border-[#C59F50]/50 inline-flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer"
         >
           <FileText className="w-3.5 h-3.5 text-[#E6C67E] shrink-0" />
           <span>Brochure</span>
@@ -35,7 +35,7 @@ export const MobileStickyCtaBar: React.FC<MobileStickyCtaBarProps> = ({
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="py-2.5 px-2 text-[9.5px] uppercase tracking-[0.12em] font-semibold text-[#FAF5EA] bg-[#241610] hover:bg-[#311F17] border border-[#C59F50]/50 inline-flex items-center justify-center gap-1 whitespace-nowrap"
+          className="min-h-[44px] py-2.5 px-2 text-[10px] uppercase tracking-[0.1em] font-semibold text-[#FAF5EA] bg-[#241610] hover:bg-[#311F17] border border-[#C59F50]/50 inline-flex items-center justify-center gap-1 whitespace-nowrap"
         >
           <MessageCircle className="w-3.5 h-3.5 text-[#E6C67E] shrink-0" />
           <span>WhatsApp</span>
@@ -44,7 +44,7 @@ export const MobileStickyCtaBar: React.FC<MobileStickyCtaBarProps> = ({
         <button
           type="button"
           onClick={onOpenVipModal}
-          className="py-2.5 px-2 text-[9.5px] uppercase tracking-[0.12em] font-semibold text-[#190F0B] bg-gradient-to-r from-[#E6C67E] via-[#F2D99B] to-[#D4AF5A] hover:brightness-105 inline-flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer"
+          className="min-h-[44px] py-2.5 px-2 text-[10px] uppercase tracking-[0.1em] font-semibold text-[#190F0B] bg-gradient-to-r from-[#E6C67E] via-[#F2D99B] to-[#D4AF5A] hover:brightness-105 inline-flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer"
         >
           <CalendarCheck className="w-3.5 h-3.5 text-[#190F0B] shrink-0" />
           <span>Book Visit</span>

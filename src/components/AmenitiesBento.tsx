@@ -94,6 +94,10 @@ export const AmenitiesBento: React.FC = () => {
           <div className="lg:col-span-7 relative overflow-hidden bg-[#160D09] border border-[#C59F50]/35 min-h-[360px] sm:min-h-[430px] flex flex-col justify-end group">
             <img
               src={PROJECT_RENDERS.kidsPlayZone}
+              width={1440}
+              height={810}
+              loading="lazy"
+              decoding="async"
               alt="TRIIVANTA GOLD actual render of the fenced Kids Play Zone with swings, slides, sandpit, rubberized flooring, palm trees, and central green lawn"
               className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-700"
               referrerPolicy="no-referrer"
@@ -130,6 +134,10 @@ export const AmenitiesBento: React.FC = () => {
           <div className="lg:col-span-5 relative overflow-hidden bg-[#160D09] border border-[#C59F50]/35 min-h-[360px] sm:min-h-[430px] flex flex-col justify-end group">
             <img
               src={PROJECT_RENDERS.mainRoadDay}
+              width={1440}
+              height={810}
+              loading="lazy"
+              decoding="async"
               alt="TRIIVANTA GOLD actual day render of the 60-foot divided main boulevard with royal palms, floral median, twin-arm LED street lights, and paver footpaths"
               className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-700"
               referrerPolicy="no-referrer"
@@ -167,6 +175,10 @@ export const AmenitiesBento: React.FC = () => {
           <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[380px] overflow-hidden bg-[#160D09] group">
             <img
               src={PROJECT_RENDERS.seniorCitizenSitouts}
+              width={1440}
+              height={810}
+              loading="lazy"
+              decoding="async"
               alt="TRIIVANTA GOLD actual render of the Senior Citizen Sit-outs cobblestone plaza with ornate benches, flowering planters, pergolas, and palm trees"
               className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-700"
               referrerPolicy="no-referrer"

@@ -10,6 +10,8 @@ import {
 } from 'lucide-react';
 import { RERA_DETAILS, AREA_STATEMENT } from '../data/rera';
 import { TriivantaMonogram } from './TriivantaMonogram';
+import { formatAttributionLine } from '../utils/attribution';
+import { formatIndianPhone, normalizeIndianPhone } from '../utils/validation';
 
 export interface BrochureLead {
   fullName: string;
@@ -41,6 +43,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
   const [plotInterest, setPlotInterest] = useState('Classic & Executive (1,181 – 1,980 Sq.Ft.)');
   const [email, setEmail] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [errorField, setErrorField] = useState<'name' | 'phone' | null>(null);
   const [justUnlocked, setJustUnlocked] = useState(false);
 
   useEffect(() => {
@@ -66,21 +69,24 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
   const handleUnlockSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+    setErrorField(null);
 
     const trimmedName = fullName.trim();
-    const digits = phone.replace(/\D/g, '');
+    const normalizedPhone = normalizeIndianPhone(phone);
     if (trimmedName.length < 2) {
+      setErrorField('name');
       setErrorMsg('Please enter your full name to unlock the brochure.');
       return;
     }
-    if (digits.length < 8) {
-      setErrorMsg('Please enter a valid phone or WhatsApp number.');
+    if (!normalizedPhone) {
+      setErrorField('phone');
+      setErrorMsg('Please enter a valid 10-digit Indian mobile or WhatsApp number.');
       return;
     }
 
     const lead: BrochureLead = {
       fullName: trimmedName,
-      phone: phone.trim(),
+      phone: formatIndianPhone(normalizedPhone),
       plotInterest,
       email: email.trim() || undefined,
       capturedAt: new Date().toISOString(),
@@ -97,7 +103,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
       activeLead?.fullName || ''
     }\nPhone: ${activeLead?.phone || ''}\nPreferred Plot Size: ${
       activeLead?.plotInterest || plotInterest
-    }\nPlease share availability and site-visit slots.`
+    }\nPlease share availability and site-visit slots.${formatAttributionLine()}`
   )}`;
 
   return (
@@ -117,7 +123,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
             <TriivantaMonogram variant="gold" className="w-10 h-10 shrink-0" />
             <div>
               <span className="text-[10px] uppercase tracking-[0.2em] text-[#E6C67E] font-semibold block">
-                Official Project Dossier · {RERA_DETAILS.regNumber}
+                Brochure · {RERA_DETAILS.regNumber}
               </span>
               <h3
                 id="brochure-modal-title"
@@ -131,7 +137,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-[#DED0B6] hover:text-[#FAF5EA] hover:bg-white/10 transition-colors cursor-pointer"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#DED0B6] hover:text-[#FAF5EA] hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -166,7 +172,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
                     href={RERA_DETAILS.brochurePdfPath}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] font-semibold text-[#FAF5EA] border border-[#C59F50]/65 hover:border-[#E6C67E] inline-flex items-center gap-1.5 whitespace-nowrap"
+                    className="min-h-[44px] px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] font-semibold text-[#FAF5EA] border border-[#C59F50]/65 hover:border-[#E6C67E] inline-flex items-center gap-1.5 whitespace-nowrap"
                   >
                     <BookOpen className="w-3.5 h-3.5 text-[#E6C67E]" />
                     <span>View PDF</span>
@@ -174,7 +180,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
                   <a
                     href={RERA_DETAILS.brochurePdfPath}
                     download="TRIIVANTA_GOLD_Brochure.pdf"
-                    className="px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] font-semibold text-[#190F0B] bg-gradient-to-r from-[#E6C67E] via-[#F2D99B] to-[#D4AF5A] hover:brightness-105 inline-flex items-center gap-1.5 whitespace-nowrap"
+                    className="min-h-[44px] px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] font-semibold text-[#190F0B] bg-gradient-to-r from-[#E6C67E] via-[#F2D99B] to-[#D4AF5A] hover:brightness-105 inline-flex items-center gap-1.5 whitespace-nowrap"
                   >
                     <Download className="w-3.5 h-3.5 text-[#190F0B]" />
                     <span>Download Brochure</span>
@@ -183,7 +189,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] font-semibold text-[#FAF5EA] bg-[#241610] hover:bg-[#311F17] border border-[#C59F50]/50 inline-flex items-center gap-1.5 whitespace-nowrap"
+                    className="min-h-[44px] px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] font-semibold text-[#FAF5EA] bg-[#241610] hover:bg-[#311F17] border border-[#C59F50]/50 inline-flex items-center gap-1.5 whitespace-nowrap"
                   >
                     <MessageCircle className="w-3.5 h-3.5 text-[#E6C67E]" />
                     <span>Get on WhatsApp</span>
@@ -191,7 +197,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleUnlockSubmit} className="space-y-4">
+              <form onSubmit={handleUnlockSubmit} noValidate className="space-y-4">
                 <div className="space-y-1">
                   <span className="text-[10px] uppercase tracking-[0.22em] text-[#E6C67E] font-semibold flex items-center gap-1.5">
                     <Lock className="w-3.5 h-3.5" />
@@ -204,7 +210,11 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
                 </div>
 
                 {errorMsg && (
-                  <div className="px-3.5 py-2.5 bg-red-950/60 border border-red-400/50 text-red-100 text-xs">
+                  <div
+                    id="brochure-form-error"
+                    role="alert"
+                    className="px-3.5 py-2.5 bg-red-950/60 border border-red-400/50 text-red-100 text-xs"
+                  >
                     {errorMsg}
                   </div>
                 )}
@@ -222,10 +232,18 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
                       type="text"
                       required
                       autoComplete="name"
+                      aria-invalid={errorField === 'name'}
+                      aria-describedby={errorField === 'name' ? 'brochure-form-error' : undefined}
                       value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
+                      onChange={(e) => {
+                        setFullName(e.target.value);
+                        if (errorField === 'name') {
+                          setErrorField(null);
+                          setErrorMsg(null);
+                        }
+                      }}
                       placeholder="e.g. Rajesh Verma"
-                      className="w-full px-3 py-2.5 bg-[#FAF6EE] border border-[#C59F50]/60 text-[#1A120E] placeholder-[#6B5A4E] text-xs sm:text-sm focus:border-[#E6C67E] focus:bg-white focus:outline-none"
+                      className="w-full min-h-[44px] px-3 py-2.5 bg-[#FAF6EE] border border-[#C59F50]/60 text-[#1A120E] placeholder-[#6B5A4E] text-xs sm:text-sm focus:border-[#E6C67E] focus:bg-white focus:outline-none"
                     />
                   </div>
 
@@ -239,12 +257,21 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
                     <input
                       id="brochure-lead-phone"
                       type="tel"
+                      inputMode="tel"
                       required
                       autoComplete="tel"
+                      aria-invalid={errorField === 'phone'}
+                      aria-describedby={errorField === 'phone' ? 'brochure-form-error' : undefined}
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      onChange={(e) => {
+                        setPhone(e.target.value);
+                        if (errorField === 'phone') {
+                          setErrorField(null);
+                          setErrorMsg(null);
+                        }
+                      }}
                       placeholder="+91 98765 43210"
-                      className="w-full px-3 py-2.5 bg-[#FAF6EE] border border-[#C59F50]/60 text-[#1A120E] placeholder-[#6B5A4E] text-xs sm:text-sm focus:border-[#E6C67E] focus:bg-white focus:outline-none"
+                      className="w-full min-h-[44px] px-3 py-2.5 bg-[#FAF6EE] border border-[#C59F50]/60 text-[#1A120E] placeholder-[#6B5A4E] text-xs sm:text-sm focus:border-[#E6C67E] focus:bg-white focus:outline-none"
                     />
                   </div>
 
@@ -290,7 +317,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                   <button
                     type="submit"
-                    className="px-5 py-3 text-[11px] uppercase tracking-[0.16em] font-semibold text-[#190F0B] bg-gradient-to-r from-[#E6C67E] via-[#F2D99B] to-[#D4AF5A] hover:brightness-105 inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                    className="min-h-[44px] px-5 py-3 text-[11px] uppercase tracking-[0.16em] font-semibold text-[#190F0B] bg-gradient-to-r from-[#E6C67E] via-[#F2D99B] to-[#D4AF5A] hover:brightness-105 inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                   >
                     <Download className="w-3.5 h-3.5 text-[#190F0B]" />
                     <span>Unlock &amp; Download Brochure</span>
@@ -325,6 +352,10 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
             <div className="w-24 h-24 bg-white border border-[#C59F50]/50 p-1.5 shrink-0 flex items-center justify-center">
               <img
                 src={RERA_DETAILS.qrImagePath}
+                width={326}
+                height={326}
+                loading="lazy"
+                decoding="async"
                 alt={`U.P. RERA QR Code ${RERA_DETAILS.regNumber}`}
                 className="w-full h-full object-contain"
                 referrerPolicy="no-referrer"
@@ -432,7 +463,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
               onClose();
               onOpenVipModal();
             }}
-            className="text-xs uppercase tracking-[0.16em] font-semibold text-[#7A5612] hover:text-[#5C3F0B] underline underline-offset-4 cursor-pointer"
+            className="min-h-[44px] px-2 inline-flex items-center text-xs uppercase tracking-[0.16em] font-semibold text-[#7A5612] hover:text-[#5C3F0B] underline underline-offset-4 cursor-pointer"
           >
             Schedule Visit →
           </button>

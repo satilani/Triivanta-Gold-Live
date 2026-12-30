@@ -91,6 +91,10 @@ export const ReraComplianceSection: React.FC<ReraComplianceSectionProps> = ({
             <div className="w-44 h-44 bg-white border border-[#C59F50]/60 p-2 flex items-center justify-center">
               <img
                 src={RERA_DETAILS.qrImagePath}
+                width={326}
+                height={326}
+                loading="lazy"
+                decoding="async"
                 alt={`Official U.P. RERA QR Code for ${RERA_DETAILS.projectName} (${RERA_DETAILS.regNumber})`}
                 className="w-full h-full object-contain"
                 referrerPolicy="no-referrer"
@@ -118,7 +122,7 @@ export const ReraComplianceSection: React.FC<ReraComplianceSectionProps> = ({
           </div>
 
           {/* Right: Registration Ledger (8 cols) */}
-          <div className="lg:col-span-8 lg:h-[363.191px] flex flex-col justify-between space-y-8">
+          <div className="lg:col-span-8 lg:min-h-[363px] flex flex-col justify-between space-y-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5">
               {credentials.map((item) => (
                 <div key={item.label} className="pb-4 border-b border-[#C59F50]/30">
