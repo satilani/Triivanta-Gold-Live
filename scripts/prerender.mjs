@@ -23,7 +23,12 @@ async function prerender() {
     throw new Error('Missing <!--app-html--> placeholder in dist/index.html');
   }
 
-  const finalHtml = template.replace('<!--app-html-->', appHtml);
+  const finalHtml = template
+    .replace('<!--app-html-->', appHtml)
+    .replace(
+      /(<link\s+rel="(?:icon|apple-touch-icon)"[^>]*href=")\.\/(favicon\.ico|assets\/(?:favicon-48|favicon-192|apple-touch-icon)\.png)(")/g,
+      '$1/$2$3'
+    );
 
   // Verify critical SEO, AEO, and regulatory content exist in static HTML
   const requiredMarkers = [
